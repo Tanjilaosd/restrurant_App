@@ -2,10 +2,14 @@
 // এই ফাইল সেই ছোট ছোট চেকগুলো এক জায়গায় রাখে।
 
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 import { auth } from "@/lib/auth";
 
 // এখনকার লগইন করা ইউজার (না থাকলে null)
 export async function getCurrentUser() {
+  // Cache Components: সেশন/cookie পড়ার আগে request-এর জন্য অপেক্ষা করি,
+  // নইলে Next.js এটাকে build-এর সময় prerender করতে চেয়ে সতর্কতা দেয়
+  await connection();
   const session = await auth();
   return session?.user ?? null;
 }
