@@ -1,60 +1,63 @@
-// হোম পেজ — ধাপ ৩-এ শুধু ছোট একটা ডেমো, যাতে Auth.js কাজ করছে কি না চোখে দেখা যায়।
-// ধাপ ৬-এ এটি আসল মেনু (ক্যাটাগরি + খাবার) দেখানোর পেজে বদলে যাবে।
-// এই কম্পোনেন্টটি session পড়ে, তাই Suspense-এর ভেতরে রাখা হয়েছে।
+// হোম পেজ: ক্যাটাগরি অনুযায়ী মেনু দেখায় (ডাটাবেস থেকে সরাসরি)।
+// ডাটাবেসের ডেটা Suspense-এর ভেতরে লোড হয়, তাই পেজের বাকি অংশ আগেই দেখা যায়।
 
 import { Suspense } from "react";
-import Link from "next/link";
-import { getCurrentUser } from "@/lib/auth-helpers";
-import LogoutButton from "@/components/logout-button";
+import { prisma } from "@/lib/prisma";
+import MenuBrowser, { type MenuItemView } from "@/components/menu-browser";
 
-async function SessionInfo() {
-  const user = await getCurrentUser();
+// ডাটাবেস থেকে available খাবারগুলো এনে ক্লায়েন্ট কম্পোনেন্টের জন্য সহজ ফরম্যাটে সাজাই
+async function MenuSection() {
+  // Prisma থেকে Decimal আসে, ক্লায়েন্টে পাঠানোর আগে number করি
+  const categories = await prisma.category.findMany({
+    orderBy: { name: "asc" },
+    include: {
+      menuItems: {
+        where: { available: true },
+        orderBy: { name: "asc" },
+      },
+    },
+  });
 
-  if (!user) {
-    return (
-      <div className="text-center">
-        <p className="text-zinc-600">আপনি এখনো লগইন করেননি।</p>
-        <Link
-          href="/login"
-          className="mt-4 inline-block rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-700"
-        >
-          লগইন করুন
-        </Link>
-      </div>
-    );
-  }
+  const catList = categories.map((c) => ({ id: c.id, name: c.name }));
 
-  return (
-    <div className="text-center">
-      <p className="text-lg">
-        স্বাগতম, <span className="font-semibold">{user.name}</span> 👋
-      </p>
-      <p className="mt-1 text-sm text-zinc-600">
-        আপনার রোল: <span className="font-medium">{user.role}</span>
-      </p>
-      <div className="mt-4 flex justify-center gap-3">
-        {user.role === "ADMIN" && (
-          <Link
-            href="/admin"
-            className="rounded-lg bg-zinc-900 px-5 py-2 font-medium text-white hover:bg-zinc-700"
-          >
-            Admin Panel
-          </Link>
-        )}
-        <LogoutButton />
-      </div>
-    </div>
+  const items: MenuItemView[] = categories.flatMap((c) =>
+    c.menuItems.map((m) => ({
+      id: m.id,
+      name: m.name,
+      description: m.description,
+      price: Number(m.price),
+      imageUrl: m.imageUrl,
+      categoryId: c.id,
+      categoryName: c.name,
+    }))
   );
+
+  return <MenuBrowser categories={catList} items={items} />;
 }
 
 export default function Home() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center bg-zinc-50 px-4">
-      <h1 className="mb-6 text-3xl font-bold text-orange-600">🍽️ Restaurant App</h1>
+    <main className="flex-1">
+      {/* উপরে ছোট ব্যানার */}
+      <section className="bg-gradient-to-r from-orange-600 to-amber-500 px-4 py-10 text-white">
+        <div className="mx-auto max-w-6xl">
+          <h1 className="text-3xl font-bold sm:text-4xl">
+            🍽️ আমাদের রেস্টুরেন্টে স্বাগতম
+          </h1>
+          <p className="mt-2 text-orange-50">
+            মেনু দেখুন, কার্টে যোগ করুন, অর্ডার দিন — আর চাইলে টেবিলও বুক করে রাখুন।
+          </p>
+        </div>
+      </section>
 
-      {/* session পড়াটা Suspense-এর ভেতরে, তাই পেজ বাকি অংশ আগে দেখায় */}
-      <Suspense fallback={<p className="text-zinc-500">লোড হচ্ছে...</p>}>
-        <SessionInfo />
+      <Suspense
+        fallback={
+          <p className="mx-auto max-w-6xl px-4 py-10 text-center text-zinc-500">
+            মেনু লোড হচ্ছে...
+          </p>
+        }
+      >
+        <MenuSection />
       </Suspense>
     </main>
   );
