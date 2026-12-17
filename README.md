@@ -2,7 +2,7 @@
 
 A full-stack restaurant management application built with **Next.js (App Router)**, **TypeScript**, **PostgreSQL**, **Prisma**, and **Tailwind CSS**. Customers can browse the menu, place orders, and book tables, while admins manage menu items, orders, and bookings from a protected dashboard.
 
-> 🚧 **Status:** Project setup complete (Step 1). Feature development is in progress.
+> ✅ **Status:** All features implemented. Customer flow: menu → cart → order → booking. Admin panel: menu, orders, bookings.
 
 ---
 
@@ -131,16 +131,16 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ## 🗺️ Roadmap
 
 - [x] **Step 1** — Project setup, PostgreSQL connection, Prisma client & initial migration
-- [ ] **Step 2** — Full Prisma schema (`Category`, `MenuItem`, `Order`, `OrderItem`, `Booking`)
-- [ ] **Step 3** — Seed script (admin user + sample menu)
-- [ ] **Step 4** — Auth.js setup & admin route protection
-- [ ] **Step 5** — Register & login pages
-- [ ] **Step 6** — Menu browsing (home page)
-- [ ] **Step 7** — Cart (localStorage)
-- [ ] **Step 8** — Place & view orders
-- [ ] **Step 9** — Table booking
-- [ ] **Step 10–12** — Admin dashboard: menu, orders, bookings
-- [ ] **Step 13** — End-to-end testing & polish
+- [x] **Step 2** — Full Prisma schema (`Category`, `MenuItem`, `Order`, `OrderItem`, `Booking`)
+- [x] **Step 3** — Seed script (admin user + sample menu)
+- [x] **Step 4** — Auth.js setup & admin route protection
+- [x] **Step 5** — Register & login pages
+- [x] **Step 6** — Menu browsing (home page)
+- [x] **Step 7** — Cart (localStorage)
+- [x] **Step 8** — Place & view orders
+- [x] **Step 9** — Table booking
+- [x] **Step 10–12** — Admin dashboard: menu, orders, bookings
+- [x] **Step 13** — End-to-end testing & polish
 
 ---
 
