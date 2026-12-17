@@ -1,0 +1,19 @@
+// এই ফাইলটি Prisma-র ডাটাবেস "নকশা"। এখানে সব টেবিল (model) আর তাদের সম্পর্ক লেখা হয়।
+// এখন শুধু User মডেল আছে (লগইনের জন্য)। ধাপ ২-এ বাকি সব মডেল যোগ হবে।
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String   // hashed পাসওয়ার্ড, কখনো প্লেইন টেক্সট নয়
+  createdAt DateTime @default(now())
+}
