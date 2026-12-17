@@ -5,6 +5,7 @@
 
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth-helpers";
+import LogoutButton from "@/components/logout-button";
 
 // এই লেআউট session (cookie) পড়ে, তাই instant validation থেকে বাদ দিলাম
 export const instant = false;
@@ -19,8 +20,8 @@ export default async function AdminLayout({
   return (
     <div className="min-h-screen bg-zinc-50">
       <header className="border-b bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-          <nav className="flex items-center gap-4 text-sm font-medium">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+          <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium">
             <Link href="/admin" className="text-lg font-bold text-orange-600">
               Admin Panel
             </Link>
@@ -39,6 +40,7 @@ export default async function AdminLayout({
             <Link href="/" className="text-orange-600 hover:underline">
               সাইটে ফিরুন
             </Link>
+            <LogoutButton />
           </div>
         </div>
       </header>
