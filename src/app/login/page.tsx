@@ -54,9 +54,11 @@ function LoginForm() {
             id="email"
             type="email"
             required
+            autoComplete="email"
+            placeholder="example@email.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-1 w-full rounded-lg border px-3 py-2 outline-none focus:border-orange-500"
+            className="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-black placeholder:text-zinc-400 outline-none focus:border-orange-500"
           />
         </div>
 
@@ -68,9 +70,11 @@ function LoginForm() {
             id="password"
             type="password"
             required
+            autoComplete="current-password"
+            placeholder="আপনার পাসওয়ার্ড"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="mt-1 w-full rounded-lg border px-3 py-2 outline-none focus:border-orange-500"
+            className="mt-1 w-full rounded-lg border bg-white px-3 py-2 text-black placeholder:text-zinc-400 outline-none focus:border-orange-500"
           />
         </div>
 
