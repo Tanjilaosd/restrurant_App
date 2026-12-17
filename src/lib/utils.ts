@@ -37,9 +37,9 @@ export const ORDER_STATUS_LABELS: Record<string, string> = {
 };
 
 export const ORDER_STATUS_STYLES: Record<string, string> = {
-  PENDING: "bg-yellow-100 text-yellow-800",
-  PREPARING: "bg-blue-100 text-blue-800",
-  DELIVERED: "bg-green-100 text-green-800",
+  PENDING: "bg-yellow-900/60 text-yellow-300",
+  PREPARING: "bg-blue-900/60 text-blue-300",
+  DELIVERED: "bg-green-900/60 text-green-300",
 };
 
 // বুকিং স্ট্যাটাসের বাংলা নাম ও রঙের ক্লাস
@@ -50,9 +50,9 @@ export const BOOKING_STATUS_LABELS: Record<string, string> = {
 };
 
 export const BOOKING_STATUS_STYLES: Record<string, string> = {
-  PENDING: "bg-yellow-100 text-yellow-800",
-  CONFIRMED: "bg-green-100 text-green-800",
-  CANCELLED: "bg-red-100 text-red-800",
+  PENDING: "bg-yellow-900/60 text-yellow-300",
+  CONFIRMED: "bg-green-900/60 text-green-300",
+  CANCELLED: "bg-red-900/60 text-red-300",
 };
 
 // "YYYY-MM-DD" ফরম্যাটের তারিখ (date ইনপুটের জন্য)

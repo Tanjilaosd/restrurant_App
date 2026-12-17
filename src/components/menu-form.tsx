@@ -169,20 +169,20 @@ export default function MenuForm({
         মেনুতে দেখানো যাবে (available)
       </label>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {error && <p className="text-sm text-red-400">{error}</p>}
 
       <div className="flex gap-3">
         <button
           type="submit"
           disabled={loading}
-          className="rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-700 disabled:opacity-50"
+          className="rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-500 disabled:opacity-50"
         >
           {loading ? "সেভ হচ্ছে..." : isEdit ? "পরিবর্তন সেভ করুন" : "খাবার যোগ করুন"}
         </button>
         <button
           type="button"
           onClick={() => router.push("/admin/menu")}
-          className="rounded-lg border px-5 py-2 font-medium hover:bg-zinc-100"
+          className="rounded-lg border px-5 py-2 font-medium hover:bg-zinc-800"
         >
           বাতিল
         </button>

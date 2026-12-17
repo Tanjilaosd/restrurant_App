@@ -28,7 +28,7 @@ export default async function EditMenuItemPage({
   return (
     <div className="mx-auto max-w-xl">
       <h1 className="text-2xl font-bold">খাবার এডিট</h1>
-      <div className="mt-6 rounded-xl border bg-white p-5">
+      <div className="mt-6 rounded-xl border bg-zinc-900 p-5">
         <MenuForm
           categories={categories}
           itemId={item.id}

@@ -108,13 +108,13 @@ export default function BookingForm({ minDate }: { minDate: string }) {
         </div>
       </div>
 
-      {error && <p className="text-sm text-red-600">{error}</p>}
-      {success && <p className="text-sm text-green-700">{success}</p>}
+      {error && <p className="text-sm text-red-400">{error}</p>}
+      {success && <p className="text-sm text-green-300">{success}</p>}
 
       <button
         type="submit"
         disabled={loading}
-        className="rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-700 disabled:opacity-50"
+        className="rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-500 disabled:opacity-50"
       >
         {loading ? "পাঠানো হচ্ছে..." : "টেবিল বুক করুন"}
       </button>

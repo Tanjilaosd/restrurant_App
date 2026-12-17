@@ -50,7 +50,7 @@ export default function AdminBookingsList({
 
   if (bookings.length === 0) {
     return (
-      <p className="rounded-xl border bg-white p-6 text-sm text-zinc-500">
+      <p className="rounded-xl border bg-zinc-900 p-6 text-sm text-zinc-400">
         এখনো কোনো বুকিং আসেনি।
       </p>
     );
@@ -59,7 +59,7 @@ export default function AdminBookingsList({
   return (
     <div>
       {error && (
-        <p className="mb-4 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700 ring-1 ring-red-200">
+        <p className="mb-4 rounded-lg bg-red-950/50 px-4 py-2 text-sm text-red-300 ring-1 ring-red-800">
           {error}
         </p>
       )}
@@ -68,13 +68,13 @@ export default function AdminBookingsList({
         {bookings.map((b) => (
           <div
             key={b.id}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-white p-4"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-zinc-900 p-4"
           >
             <div>
               <p className="font-semibold">
                 {formatDate(b.date)} — {b.time} · {b.guests} জন
               </p>
-              <p className="text-sm text-zinc-600">
+              <p className="text-sm text-zinc-400">
                 {b.customerName} ({b.customerEmail})
               </p>
             </div>
@@ -92,7 +92,7 @@ export default function AdminBookingsList({
                 <button
                   onClick={() => updateStatus(b.id, "CONFIRMED")}
                   disabled={busyId === b.id}
-                  className="rounded-lg bg-green-600 px-3 py-1.5 font-medium text-white hover:bg-green-700 disabled:opacity-50"
+                  className="rounded-lg bg-green-700 px-3 py-1.5 font-medium text-white hover:bg-green-700 disabled:opacity-50"
                 >
                   নিশ্চিত করুন
                 </button>
@@ -101,7 +101,7 @@ export default function AdminBookingsList({
                 <button
                   onClick={() => updateStatus(b.id, "CANCELLED")}
                   disabled={busyId === b.id}
-                  className="rounded-lg px-3 py-1.5 text-red-600 hover:bg-red-50 disabled:opacity-50"
+                  className="rounded-lg px-3 py-1.5 text-red-400 hover:bg-red-950/50 disabled:opacity-50"
                 >
                   বাতিল করুন
                 </button>

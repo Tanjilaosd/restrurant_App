@@ -22,7 +22,7 @@ async function MyBookings({ userId }: { userId: string }) {
 
   if (bookings.length === 0) {
     return (
-      <p className="rounded-xl border bg-white p-6 text-center text-sm text-zinc-500">
+      <p className="rounded-xl border bg-zinc-900 p-6 text-center text-sm text-zinc-400">
         এখনো কোনো বুকিং করেননি।
       </p>
     );
@@ -33,13 +33,13 @@ async function MyBookings({ userId }: { userId: string }) {
       {bookings.map((b) => (
         <div
           key={b.id}
-          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-white p-4"
+          className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-zinc-900 p-4"
         >
           <div>
             <p className="font-semibold">
               {formatDate(b.date)} — {b.time}
             </p>
-            <p className="text-sm text-zinc-600">{b.guests} জনের টেবিল</p>
+            <p className="text-sm text-zinc-400">{b.guests} জনের টেবিল</p>
           </div>
           <span
             className={`rounded-full px-3 py-1 text-sm font-medium ${
@@ -65,11 +65,11 @@ export default async function BookingPage() {
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
       <h1 className="text-2xl font-bold">টেবিল বুকিং</h1>
-      <p className="mt-1 text-sm text-zinc-600">
+      <p className="mt-1 text-sm text-zinc-400">
         তারিখ, সময় আর কতজন আসবেন তা দিয়ে টেবিল বুক করুন।
       </p>
 
-      <div className="mt-6 rounded-xl border bg-white p-5">
+      <div className="mt-6 rounded-xl border bg-zinc-900 p-5">
         <BookingForm minDate={today} />
       </div>
 

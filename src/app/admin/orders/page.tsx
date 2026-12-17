@@ -38,7 +38,7 @@ export default async function AdminOrdersPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold">অর্ডার ম্যানেজমেন্ট</h1>
-      <p className="mt-1 text-sm text-zinc-600">
+      <p className="mt-1 text-sm text-zinc-400">
         অর্ডারের স্ট্যাটাস বদলে কাস্টমারকে জানান।
       </p>
 

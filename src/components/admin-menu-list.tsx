@@ -67,13 +67,13 @@ export default function AdminMenuList({
   return (
     <div>
       {error && (
-        <p className="mb-4 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700 ring-1 ring-red-200">
+        <p className="mb-4 rounded-lg bg-red-950/50 px-4 py-2 text-sm text-red-300 ring-1 ring-red-800">
           {error}
         </p>
       )}
 
       {items.length === 0 ? (
-        <p className="rounded-xl border bg-white p-6 text-sm text-zinc-500">
+        <p className="rounded-xl border bg-zinc-900 p-6 text-sm text-zinc-400">
           এখনো কোনো খাবার নেই। উপরের &quot;নতুন খাবার&quot; বাটনে চাপ দিয়ে যোগ করুন।
         </p>
       ) : (
@@ -81,10 +81,10 @@ export default function AdminMenuList({
           {items.map((item) => (
             <div
               key={item.id}
-              className="flex flex-wrap items-center gap-3 rounded-xl border bg-white p-3"
+              className="flex flex-wrap items-center gap-3 rounded-xl border bg-zinc-900 p-3"
             >
               {/* ছবি */}
-              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-orange-100">
+              <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-orange-950">
                 {item.imageUrl ? (
                   <Image
                     src={item.imageUrl}
@@ -106,12 +106,12 @@ export default function AdminMenuList({
                 <p className="font-semibold">
                   {item.name}{" "}
                   {!item.available && (
-                    <span className="ml-1 rounded-full bg-zinc-200 px-2 py-0.5 text-xs font-medium text-zinc-600">
+                    <span className="ml-1 rounded-full bg-zinc-800 px-2 py-0.5 text-xs font-medium text-zinc-300">
                       লুকানো
                     </span>
                   )}
                 </p>
-                <p className="text-sm text-zinc-600">
+                <p className="text-sm text-zinc-400">
                   {item.categoryName} · {formatTaka(item.price)}
                 </p>
               </div>
@@ -120,21 +120,21 @@ export default function AdminMenuList({
               <div className="flex flex-wrap items-center gap-2 text-sm">
                 <Link
                   href={`/admin/menu/${item.id}/edit`}
-                  className="rounded-lg border px-3 py-1.5 hover:bg-zinc-100"
+                  className="rounded-lg border px-3 py-1.5 hover:bg-zinc-800"
                 >
                   এডিট
                 </Link>
                 <button
                   onClick={() => toggleAvailable(item)}
                   disabled={busyId === item.id}
-                  className="rounded-lg border px-3 py-1.5 hover:bg-zinc-100 disabled:opacity-50"
+                  className="rounded-lg border px-3 py-1.5 hover:bg-zinc-800 disabled:opacity-50"
                 >
                   {item.available ? "লুকান" : "দেখান"}
                 </button>
                 <button
                   onClick={() => deleteItem(item)}
                   disabled={busyId === item.id}
-                  className="rounded-lg px-3 py-1.5 text-red-600 hover:bg-red-50 disabled:opacity-50"
+                  className="rounded-lg px-3 py-1.5 text-red-400 hover:bg-red-950/50 disabled:opacity-50"
                 >
                   ডিলিট
                 </button>

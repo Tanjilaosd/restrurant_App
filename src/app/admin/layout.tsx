@@ -18,26 +18,26 @@ export default async function AdminLayout({
   const admin = await requireAdmin();
 
   return (
-    <div className="min-h-screen bg-zinc-50">
-      <header className="border-b bg-white">
+    <div className="min-h-screen bg-zinc-950">
+      <header className="border-b bg-zinc-900/95 backdrop-blur">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
           <nav className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm font-medium">
-            <Link href="/admin" className="text-lg font-bold text-orange-600">
+            <Link href="/admin" className="text-lg font-bold text-orange-400">
               Admin Panel
             </Link>
-            <Link href="/admin/menu" className="hover:text-orange-600">
+            <Link href="/admin/menu" className="hover:text-orange-400">
               মেনু
             </Link>
-            <Link href="/admin/orders" className="hover:text-orange-600">
+            <Link href="/admin/orders" className="hover:text-orange-400">
               অর্ডার
             </Link>
-            <Link href="/admin/bookings" className="hover:text-orange-600">
+            <Link href="/admin/bookings" className="hover:text-orange-400">
               বুকিং
             </Link>
           </nav>
           <div className="flex items-center gap-3 text-sm">
-            <span className="text-zinc-600">{admin.name}</span>
-            <Link href="/" className="text-orange-600 hover:underline">
+            <span className="text-zinc-400">{admin.name}</span>
+            <Link href="/" className="text-orange-400 hover:underline">
               সাইটে ফিরুন
             </Link>
             <LogoutButton />

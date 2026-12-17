@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #fafafa;
-  --foreground: #171717;
+  --background: #09090b; /* গাঢ় (zinc-950) */
+  --foreground: #f4f4f5; /* হালকা লেখা, গাঢ় পটভূমিতে স্পষ্ট দেখায় */
 }
 
 @theme inline {
@@ -18,15 +18,21 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-/* সাদা ইনপুট বক্সে লেখা সবসময় কালো দেখাবে (ডার্ক মোডের সমস্যা এড়াতে) */
+/* ইনপুট বক্সগুলোও গাঢ় থিমের: গাঢ় পটভূমি, হালকা লেখা */
 input,
 select,
 textarea {
-  color: #171717;
-  background-color: #ffffff;
+  color: #f4f4f5;
+  background-color: #18181b; /* zinc-900 */
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #a1a1aa;
+  color: #a1a1aa; /* zinc-400 */
+}
+
+/* তারিখ/সময় বাছাইয়ের আইকন গাঢ় পটভূমিতেও যেন দেখা যায় */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.7;
 }

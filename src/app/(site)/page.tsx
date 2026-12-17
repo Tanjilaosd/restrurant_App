@@ -39,12 +39,12 @@ export default function Home() {
   return (
     <main className="flex-1">
       {/* উপরে ছোট ব্যানার */}
-      <section className="bg-gradient-to-r from-orange-600 to-amber-500 px-4 py-10 text-white">
+      <section className="bg-gradient-to-r from-orange-950 via-orange-900 to-amber-900 px-4 py-10 text-white">
         <div className="mx-auto max-w-6xl">
           <h1 className="text-3xl font-bold sm:text-4xl">
             🍽️ আমাদের রেস্টুরেন্টে স্বাগতম
           </h1>
-          <p className="mt-2 text-orange-50">
+          <p className="mt-2 text-orange-100">
             মেনু দেখুন, কার্টে যোগ করুন, অর্ডার দিন — আর চাইলে টেবিলও বুক করে রাখুন।
           </p>
         </div>
@@ -52,7 +52,7 @@ export default function Home() {
 
       <Suspense
         fallback={
-          <p className="mx-auto max-w-6xl px-4 py-10 text-center text-zinc-500">
+          <p className="mx-auto max-w-6xl px-4 py-10 text-center text-zinc-400">
             মেনু লোড হচ্ছে...
           </p>
         }

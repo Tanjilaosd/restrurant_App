@@ -24,12 +24,12 @@ async function OrdersList({ userId }: { userId: string }) {
 
   if (orders.length === 0) {
     return (
-      <div className="rounded-xl border bg-white p-8 text-center">
+      <div className="rounded-xl border bg-zinc-900 p-8 text-center">
         <p className="text-4xl">📦</p>
         <p className="mt-3 font-medium">এখনো কোনো অর্ডার দেননি।</p>
         <Link
           href="/"
-          className="mt-4 inline-block rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-700"
+          className="mt-4 inline-block rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-500"
         >
           মেনু দেখুন
         </Link>
@@ -40,14 +40,14 @@ async function OrdersList({ userId }: { userId: string }) {
   return (
     <div className="space-y-4">
       {orders.map((order) => (
-        <div key={order.id} className="rounded-xl border bg-white p-4">
+        <div key={order.id} className="rounded-xl border bg-zinc-900 p-4">
           {/* অর্ডারের হেডার: তারিখ ও স্ট্যাটাস */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
             <div>
-              <p className="text-sm text-zinc-500">
+              <p className="text-sm text-zinc-400">
                 অর্ডার #{order.id.slice(-6).toUpperCase()}
               </p>
-              <p className="text-sm text-zinc-600">
+              <p className="text-sm text-zinc-400">
                 {formatDateTime(order.createdAt)}
               </p>
             </div>
@@ -66,7 +66,7 @@ async function OrdersList({ userId }: { userId: string }) {
               <li key={item.id} className="flex justify-between gap-2">
                 <span>
                   {item.menuItem.name}{" "}
-                  <span className="text-zinc-500">× {item.quantity}</span>
+                  <span className="text-zinc-400">× {item.quantity}</span>
                 </span>
                 <span>{formatTaka(Number(item.price) * item.quantity)}</span>
               </li>
@@ -75,7 +75,7 @@ async function OrdersList({ userId }: { userId: string }) {
 
           <div className="mt-3 flex justify-between border-t pt-3 font-bold">
             <span>মোট</span>
-            <span className="text-orange-600">{formatTaka(Number(order.total))}</span>
+            <span className="text-orange-400">{formatTaka(Number(order.total))}</span>
           </div>
         </div>
       ))}
@@ -97,7 +97,7 @@ export default async function OrdersPage({
       <h1 className="text-2xl font-bold">আমার অর্ডার</h1>
 
       {placed === "1" && (
-        <p className="mt-4 rounded-lg bg-green-50 px-4 py-3 text-green-800 ring-1 ring-green-200">
+        <p className="mt-4 rounded-lg bg-green-950/50 px-4 py-3 text-green-300 ring-1 ring-green-800">
           ✅ আপনার অর্ডার সফলভাবে দেওয়া হয়েছে! রেস্টুরেন্ট শিগগিরই তৈরি শুরু করবে।
         </p>
       )}

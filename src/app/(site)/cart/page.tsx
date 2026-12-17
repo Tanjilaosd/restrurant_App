@@ -53,7 +53,7 @@ export default function CartPage() {
   // localStorage পড়া শেষ না হওয়া পর্যন্ত অপেক্ষা করি (নইলে এক ঝলক "কার্ট খালি" দেখায়)
   if (!loaded) {
     return (
-      <main className="mx-auto max-w-3xl px-4 py-10 text-center text-zinc-500">
+      <main className="mx-auto max-w-3xl px-4 py-10 text-center text-zinc-400">
         কার্ট লোড হচ্ছে...
       </main>
     );
@@ -64,12 +64,12 @@ export default function CartPage() {
       <main className="mx-auto max-w-3xl px-4 py-14 text-center">
         <p className="text-5xl">🛒</p>
         <h1 className="mt-4 text-2xl font-bold">আপনার কার্ট খালি</h1>
-        <p className="mt-2 text-zinc-600">
+        <p className="mt-2 text-zinc-400">
           মেনু থেকে পছন্দের খাবার কার্টে যোগ করুন।
         </p>
         <Link
           href="/"
-          className="mt-6 inline-block rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-700"
+          className="mt-6 inline-block rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-500"
         >
           মেনু দেখুন
         </Link>
@@ -85,10 +85,10 @@ export default function CartPage() {
         {items.map((item) => (
           <div
             key={item.id}
-            className="flex items-center gap-3 rounded-xl border bg-white p-3"
+            className="flex items-center gap-3 rounded-xl border bg-zinc-900 p-3"
           >
             {/* ছবি */}
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-orange-100">
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-orange-950">
               {item.imageUrl ? (
                 <Image
                   src={item.imageUrl}
@@ -108,9 +108,9 @@ export default function CartPage() {
             {/* নাম ও দাম */}
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold">{item.name}</p>
-              <p className="text-sm text-zinc-600">
+              <p className="text-sm text-zinc-400">
                 {formatTaka(item.price)} × {item.quantity} ={" "}
-                <span className="font-medium text-orange-600">
+                <span className="font-medium text-orange-400">
                   {formatTaka(item.price * item.quantity)}
                 </span>
               </p>
@@ -121,7 +121,7 @@ export default function CartPage() {
               <button
                 onClick={() => setQuantity(item.id, item.quantity - 1)}
                 aria-label="কমান"
-                className="h-8 w-8 rounded-lg border text-lg leading-none hover:bg-zinc-100"
+                className="h-8 w-8 rounded-lg border text-lg leading-none hover:bg-zinc-800"
               >
                 −
               </button>
@@ -129,7 +129,7 @@ export default function CartPage() {
               <button
                 onClick={() => setQuantity(item.id, item.quantity + 1)}
                 aria-label="বাড়ান"
-                className="h-8 w-8 rounded-lg border text-lg leading-none hover:bg-zinc-100"
+                className="h-8 w-8 rounded-lg border text-lg leading-none hover:bg-zinc-800"
               >
                 +
               </button>
@@ -138,7 +138,7 @@ export default function CartPage() {
             <button
               onClick={() => removeItem(item.id)}
               aria-label="বাদ দিন"
-              className="ml-1 rounded-lg px-2 py-1 text-sm text-red-600 hover:bg-red-50"
+              className="ml-1 rounded-lg px-2 py-1 text-sm text-red-400 hover:bg-red-950/50"
             >
               ✕
             </button>
@@ -147,16 +147,16 @@ export default function CartPage() {
       </div>
 
       {/* মোট ও অর্ডার বাটন */}
-      <div className="mt-6 rounded-xl border bg-white p-4">
+      <div className="mt-6 rounded-xl border bg-zinc-900 p-4">
         <div className="flex items-center justify-between text-lg font-bold">
           <span>মোট</span>
-          <span className="text-orange-600">{formatTaka(totalPrice)}</span>
+          <span className="text-orange-400">{formatTaka(totalPrice)}</span>
         </div>
 
-        {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+        {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
 
         {status === "unauthenticated" && (
-          <p className="mt-3 text-sm text-zinc-600">
+          <p className="mt-3 text-sm text-zinc-400">
             অর্ডার করতে আগে লগইন করতে হবে।
           </p>
         )}
@@ -164,7 +164,7 @@ export default function CartPage() {
         <button
           onClick={placeOrder}
           disabled={placing}
-          className="mt-4 w-full rounded-lg bg-orange-600 px-4 py-2.5 font-medium text-white hover:bg-orange-700 disabled:opacity-50"
+          className="mt-4 w-full rounded-lg bg-orange-600 px-4 py-2.5 font-medium text-white hover:bg-orange-500 disabled:opacity-50"
         >
           {placing
             ? "অর্ডার হচ্ছে..."
@@ -175,7 +175,7 @@ export default function CartPage() {
 
         <Link
           href="/"
-          className="mt-3 block text-center text-sm text-orange-600 hover:underline"
+          className="mt-3 block text-center text-sm text-orange-400 hover:underline"
         >
           ← আরও খাবার যোগ করুন
         </Link>

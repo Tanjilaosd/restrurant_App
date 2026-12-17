@@ -57,7 +57,7 @@ export default function AdminOrdersList({
 
   if (orders.length === 0) {
     return (
-      <p className="rounded-xl border bg-white p-6 text-sm text-zinc-500">
+      <p className="rounded-xl border bg-zinc-900 p-6 text-sm text-zinc-400">
         এখনো কোনো অর্ডার আসেনি।
       </p>
     );
@@ -66,21 +66,21 @@ export default function AdminOrdersList({
   return (
     <div>
       {error && (
-        <p className="mb-4 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700 ring-1 ring-red-200">
+        <p className="mb-4 rounded-lg bg-red-950/50 px-4 py-2 text-sm text-red-300 ring-1 ring-red-800">
           {error}
         </p>
       )}
 
       <div className="space-y-4">
         {orders.map((order) => (
-          <div key={order.id} className="rounded-xl border bg-white p-4">
+          <div key={order.id} className="rounded-xl border bg-zinc-900 p-4">
             {/* হেডার */}
             <div className="flex flex-wrap items-start justify-between gap-2 border-b pb-3">
               <div>
                 <p className="font-semibold">
                   #{order.id.slice(-6).toUpperCase()} — {order.customerName}
                 </p>
-                <p className="text-sm text-zinc-600">
+                <p className="text-sm text-zinc-400">
                   {formatDateTime(order.createdAt)} · {order.customerEmail}
                 </p>
               </div>
@@ -99,7 +99,7 @@ export default function AdminOrdersList({
                 <li key={item.id} className="flex justify-between gap-2">
                   <span>
                     {item.name}{" "}
-                    <span className="text-zinc-500">× {item.quantity}</span>
+                    <span className="text-zinc-400">× {item.quantity}</span>
                   </span>
                   <span>{formatTaka(item.price * item.quantity)}</span>
                 </li>
@@ -108,12 +108,12 @@ export default function AdminOrdersList({
 
             <div className="mt-3 flex justify-between border-t pt-3 font-bold">
               <span>মোট</span>
-              <span className="text-orange-600">{formatTaka(order.total)}</span>
+              <span className="text-orange-400">{formatTaka(order.total)}</span>
             </div>
 
             {/* স্ট্যাটাস বদলানোর বাটনগুলো */}
             <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-zinc-500">স্ট্যাটাস:</span>
+              <span className="text-zinc-400">স্ট্যাটাস:</span>
               {STATUS_FLOW.map((status) => (
                 <button
                   key={status}
@@ -121,8 +121,8 @@ export default function AdminOrdersList({
                   disabled={busyId === order.id || order.status === status}
                   className={`rounded-lg px-3 py-1.5 font-medium disabled:opacity-100 ${
                     order.status === status
-                      ? "bg-zinc-900 text-white"
-                      : "border hover:bg-zinc-100"
+                      ? "bg-orange-600 text-white"
+                      : "border hover:bg-zinc-800"
                   }`}
                 >
                   {ORDER_STATUS_LABELS[status]}
