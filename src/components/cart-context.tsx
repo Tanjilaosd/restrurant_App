@@ -1,12 +1,12 @@
 "use client";
 
-// কার্ট ব্রাউজারে (localStorage) রাখা হয় — ডাটাবেসে নয়।
-// তাই পেজ রিফ্রেশ করলেও কার্ট হারায় না।
+// The cart is stored in the browser (localStorage), not in the database,
+// so it survives a page refresh.
 //
-// কার্টের ডেটা React-এর বাইরে (এই মডিউল-লেভেল "store"-এ) রাখি আর
-// useSyncExternalStore দিয়ে পড়ি — এটাই React 19-এ localStorage পড়ার নিরাপদ নিয়ম।
-// CartProvider পুরো অ্যাপকে কার্টের তথ্য দেয়; useCart() দিয়ে যেকোনো কম্পোনেন্ট
-// কার্ট পড়তে/বদলাতে পারে।
+// Cart data lives outside React (in a module-level store) and is read with
+// useSyncExternalStore — the safe way to read localStorage in React 19.
+// CartProvider gives the cart to the whole app; any component can read or
+// change it with useCart().
 
 import {
   createContext,
@@ -14,18 +14,18 @@ import {
   useSyncExternalStore,
 } from "react";
 
-// কার্টের এক আইটেম: কোন খাবার, কত পিস (দাম-নামও রাখি যাতে কার্ট পেজে দেখানো সহজ হয়)
+// One cart item: which dish and how many (we also keep name/price for the cart page)
 export type CartItem = {
   id: string;
   name: string;
-  price: number; // টাকা
+  price: number; // in taka
   imageUrl: string | null;
   quantity: number;
 };
 
 type CartContextValue = {
   items: CartItem[];
-  loaded: boolean; // localStorage থেকে পড়া শেষ হয়েছে কি না
+  loaded: boolean; // whether localStorage has been read yet
   addItem: (item: Omit<CartItem, "quantity">) => void;
   setQuantity: (id: string, quantity: number) => void;
   removeItem: (id: string) => void;
@@ -38,18 +38,18 @@ const CartContext = createContext<CartContextValue | null>(null);
 
 const STORAGE_KEY = "restaurant_cart";
 
-// ── ছোট external store (localStorage-এর সাথে সিঙ্ক থাকে) ──────────────
+// ── Tiny external store (kept in sync with localStorage) ──────────────
 const EMPTY: CartItem[] = [];
 
 let cartItems: CartItem[] = EMPTY;
-let cartLoaded = false; // ক্লায়েন্টে localStorage একবার পড়া হয়েছে কি না
+let cartLoaded = false; // whether localStorage has been read once on the client
 const listeners = new Set<() => void>();
 
 function emit() {
   listeners.forEach((listener) => listener());
 }
 
-// পেজ খুললে প্রথমবার localStorage থেকে আগের কার্ট পড়ি
+// Read the saved cart from localStorage the first time the page opens
 function loadFromStorageOnce() {
   if (cartLoaded || typeof window === "undefined") return;
   cartLoaded = true;
@@ -57,7 +57,7 @@ function loadFromStorageOnce() {
     const saved = localStorage.getItem(STORAGE_KEY);
     cartItems = saved ? JSON.parse(saved) : [];
   } catch {
-    // ভুল ডেটা থাকলে খালি কার্ট দিয়ে শুরু করি
+    // If the saved data is broken, start with an empty cart
     cartItems = [];
   }
 }
@@ -67,14 +67,14 @@ function setCartItems(next: CartItem[]) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   } catch {
-    // localStorage বন্ধ থাকলে (private mode ইত্যাদি) শুধু মেমোরিতেই থাকবে
+    // If localStorage is unavailable (private mode etc.), keep it in memory only
   }
   emit();
 }
 
 function subscribe(listener: () => void) {
   listeners.add(listener);
-  loadFromStorageOnce(); // সাবস্ক্রাইব হওয়ার সময়ই একবার পড়ে নিই
+  loadFromStorageOnce(); // read once, when subscribed
   return () => {
     listeners.delete(listener);
   };
@@ -96,8 +96,8 @@ function getServerLoadedSnapshot() {
   return false;
 }
 
-// ── কার্টের কাজগুলো ────────────────────────────────────────────────
-// কার্টে যোগ: আগে থাকলে পিস ১ বাড়ে, না থাকলে নতুন আইটেম যোগ হয়
+// ── Cart actions ───────────────────────────────────────────────────
+// Add to cart: increase quantity by 1 if it exists, otherwise add a new item
 function addToCart(item: Omit<CartItem, "quantity">) {
   const existing = cartItems.find((i) => i.id === item.id);
   if (existing) {
@@ -111,7 +111,7 @@ function addToCart(item: Omit<CartItem, "quantity">) {
   }
 }
 
-// পিস বদলানো: ০ বা কম হলে আইটেম বাদ যায়
+// Change quantity: remove the item if it reaches 0 or less
 function changeQuantity(id: string, quantity: number) {
   if (quantity <= 0) {
     setCartItems(cartItems.filter((i) => i.id !== id));
@@ -131,7 +131,7 @@ function clearCartItems() {
 }
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
-  // localStorage/store-এর সাথে React-কে সিঙ্ক রাখার হুক
+  // Keep React in sync with localStorage/store
   const items = useSyncExternalStore(
     subscribe,
     getItemsSnapshot,
@@ -143,7 +143,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     getServerLoadedSnapshot
   );
 
-  // কার্টের কাজের ফাংশনগুলো মডিউল-লেভেলে একবারই তৈরি হয়, তাই এগুলো স্থির (stable)
+  // Cart action functions are created once at module level, so they are stable
   const addItem = addToCart;
   const setQuantity = changeQuantity;
   const removeItem = removeFromCart;
@@ -170,11 +170,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-// কম্পোনেন্টে কার্ট ব্যবহার করার হুক
+// Hook to use the cart in components
 export function useCart() {
   const ctx = useContext(CartContext);
   if (!ctx) {
-    throw new Error("useCart শুধু CartProvider-এর ভেতরে ব্যবহার করতে হবে");
+    throw new Error("useCart must be used inside CartProvider");
   }
   return ctx;
 }

@@ -1,4 +1,4 @@
-// একক বুকিংয়ের স্ট্যাটাস বদলানো API (শুধু অ্যাডমিন):
+// Change a booking's status (admin only):
 // PATCH /api/bookings/[id]  { status: "PENDING" | "CONFIRMED" | "CANCELLED" }
 
 import { prisma } from "@/lib/prisma";
@@ -12,14 +12,14 @@ export async function PATCH(
 ) {
   const admin = await getApiAdmin();
   if (!admin) {
-    return errorResponse("শুধু অ্যাডমিন বুকিংয়ের স্ট্যাটাস বদলাতে পারবেন", 403);
+    return errorResponse("Only admins can change a booking's status", 403);
   }
 
   const { id } = await ctx.params;
 
   const existing = await prisma.booking.findUnique({ where: { id } });
   if (!existing) {
-    return errorResponse("বুকিংটি পাওয়া যায়নি", 404);
+    return errorResponse("Booking not found", 404);
   }
 
   const body = await readJson(request);

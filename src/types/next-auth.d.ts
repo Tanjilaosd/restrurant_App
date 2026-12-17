@@ -1,5 +1,5 @@
-// Auth.js-এর ডিফল্ট User ও Session টাইপে আমাদের নিজের দুটো ফিল্ড (id, role) যোগ করছি।
-// এভাবে না করলে TypeScript session.user.role চিনবে না।
+// Add our own fields (id, role) to Auth.js's default User and Session types.
+// Without this, TypeScript would not know about session.user.role.
 
 import type { DefaultSession } from "next-auth";
 import type { Role } from "@/generated/prisma/enums";

@@ -1,4 +1,4 @@
-// অ্যাডমিন: সব টেবিল বুকিং দেখার ও কনফার্ম/বাতিল করার পেজ।
+// Admin: page to view all table bookings and confirm/cancel them.
 
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth-helpers";
@@ -28,9 +28,9 @@ export default async function AdminBookingsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">বুকিং ম্যানেজমেন্ট</h1>
+      <h1 className="text-2xl font-bold">Booking Management</h1>
       <p className="mt-1 text-sm text-zinc-400">
-        নতুন বুকিং অনুরোধ নিশ্চিত করুন বা বাতিল করুন।
+        Confirm or cancel new booking requests.
       </p>
 
       <div className="mt-6">

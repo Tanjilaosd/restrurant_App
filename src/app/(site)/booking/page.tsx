@@ -1,6 +1,6 @@
-// টেবিল বুকিং পেজ (সার্ভার কম্পোনেন্ট)।
-// লগইন না থাকলে /login-এ পাঠায়।
-// বাম দিকে বুকিং ফর্ম (ক্লায়েন্ট কম্পোনেন্ট), নিচে নিজের আগের বুকিংগুলোর তালিকা।
+// Table booking page (server component).
+// Redirects to /login if not logged in.
+// Booking form (client component) on top, list of own previous bookings below.
 
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -23,7 +23,7 @@ async function MyBookings({ userId }: { userId: string }) {
   if (bookings.length === 0) {
     return (
       <p className="rounded-xl border bg-zinc-900 p-6 text-center text-sm text-zinc-400">
-        এখনো কোনো বুকিং করেননি।
+        You haven&apos;t booked a table yet.
       </p>
     );
   }
@@ -39,7 +39,7 @@ async function MyBookings({ userId }: { userId: string }) {
             <p className="font-semibold">
               {formatDate(b.date)} — {b.time}
             </p>
-            <p className="text-sm text-zinc-400">{b.guests} জনের টেবিল</p>
+            <p className="text-sm text-zinc-400">Table for {b.guests} {b.guests === 1 ? "guest" : "guests"}</p>
           </div>
           <span
             className={`rounded-full px-3 py-1 text-sm font-medium ${
@@ -55,25 +55,25 @@ async function MyBookings({ userId }: { userId: string }) {
 }
 
 export default async function BookingPage() {
-  // লগইন না থাকলে লগইন পেজে পাঠাই
+  // Send to login page if not logged in
   const user = await getCurrentUser();
   if (!user) redirect("/login?callbackUrl=/booking");
 
-  // আজকের তারিখ (date ইনপুটের min হিসেবে) — সার্ভারে একবার হিসাব হয়, তাই নিরাপদ
+  // Today's date (used as the min for the date input)
   const today = new Date().toISOString().slice(0, 10);
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-bold">টেবিল বুকিং</h1>
+      <h1 className="text-2xl font-bold">Table Booking</h1>
       <p className="mt-1 text-sm text-zinc-400">
-        তারিখ, সময় আর কতজন আসবেন তা দিয়ে টেবিল বুক করুন।
+        Book a table with a date, time and number of guests.
       </p>
 
       <div className="mt-6 rounded-xl border bg-zinc-900 p-5">
         <BookingForm minDate={today} />
       </div>
 
-      <h2 className="mt-8 text-lg font-bold">আমার বুকিং</h2>
+      <h2 className="mt-8 text-lg font-bold">My Bookings</h2>
       <div className="mt-3">
         <MyBookings userId={user.id} />
       </div>

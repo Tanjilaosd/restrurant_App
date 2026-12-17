@@ -1,7 +1,7 @@
 "use client";
 
-// সব পেজের উপরের নেভিগেশন বার।
-// বাম দিকে লোগো ও মেনু লিংক, ডানে কার্ট, অর্ডার, বুকিং আর লগইন/লগআউট।
+// Navigation bar shown at the top of customer pages.
+// Logo and nav links on the left, cart, orders, booking and login/logout on the right.
 
 import Link from "next/link";
 import { useSession, signOut } from "next-auth/react";
@@ -15,25 +15,25 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b bg-zinc-900/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-        {/* লোগো */}
+        {/* Logo */}
         <Link href="/" className="text-xl font-bold text-orange-400">
           🍽️ Restaurant
         </Link>
 
-        {/* ডান দিকের লিংকগুলো */}
+        {/* Links on the right */}
         <nav className="flex flex-wrap items-center gap-1 text-sm font-medium sm:gap-3">
           <Link
             href="/"
             className="rounded-lg px-2 py-1.5 text-zinc-200 hover:bg-zinc-800 hover:text-orange-400"
           >
-            মেনু
+            Menu
           </Link>
 
           <Link
             href="/cart"
             className="relative rounded-lg px-2 py-1.5 text-zinc-200 hover:bg-zinc-800 hover:text-orange-400"
           >
-            কার্ট 🛒
+            Cart 🛒
             {loaded && totalItems > 0 && (
               <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-orange-600 px-1.5 text-xs font-bold text-white">
                 {totalItems}
@@ -47,13 +47,13 @@ export default function Navbar() {
                 href="/orders"
                 className="rounded-lg px-2 py-1.5 text-zinc-200 hover:bg-zinc-800 hover:text-orange-400"
               >
-                আমার অর্ডার
+                My Orders
               </Link>
               <Link
                 href="/booking"
                 className="rounded-lg px-2 py-1.5 text-zinc-200 hover:bg-zinc-800 hover:text-orange-400"
               >
-                টেবিল বুকিং
+                Table Booking
               </Link>
             </>
           )}
@@ -63,7 +63,7 @@ export default function Navbar() {
               href="/admin"
               className="rounded-lg bg-orange-600 px-3 py-1.5 text-white hover:bg-orange-500"
             >
-              অ্যাডমিন
+              Admin
             </Link>
           )}
 
@@ -74,7 +74,7 @@ export default function Navbar() {
               onClick={() => signOut({ callbackUrl: "/" })}
               className="rounded-lg border px-3 py-1.5 text-zinc-200 hover:bg-zinc-800"
             >
-              লগআউট
+              Logout
             </button>
           ) : (
             <>
@@ -82,13 +82,13 @@ export default function Navbar() {
                 href="/login"
                 className="rounded-lg px-2 py-1.5 text-zinc-200 hover:bg-zinc-800 hover:text-orange-400"
               >
-                লগইন
+                Login
               </Link>
               <Link
                 href="/register"
                 className="rounded-lg bg-orange-600 px-3 py-1.5 text-white hover:bg-orange-500"
               >
-                রেজিস্টার
+                Register
               </Link>
             </>
           )}

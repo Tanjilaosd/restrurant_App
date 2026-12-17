@@ -1,5 +1,5 @@
-// অ্যাডমিন অর্ডার ম্যানেজমেন্ট (ক্লায়েন্ট কম্পোনেন্ট)।
-// প্রতিটা অর্ডারের স্ট্যাটাস বদলানোর বাটন: অপেক্ষমাণ → তৈরি হচ্ছে → ডেলিভারি হয়েছে।
+// Admin order management (client component).
+// Status buttons for each order: Pending → Preparing → Delivered.
 
 "use client";
 
@@ -49,7 +49,7 @@ export default function AdminOrdersList({
     setBusyId(null);
 
     if (!res.ok) {
-      setError(data.error || "স্ট্যাটাস বদলানো যায়নি");
+      setError(data.error || "Could not change status");
       return;
     }
     router.refresh();
@@ -58,7 +58,7 @@ export default function AdminOrdersList({
   if (orders.length === 0) {
     return (
       <p className="rounded-xl border bg-zinc-900 p-6 text-sm text-zinc-400">
-        এখনো কোনো অর্ডার আসেনি।
+        No orders yet.
       </p>
     );
   }
@@ -74,7 +74,7 @@ export default function AdminOrdersList({
       <div className="space-y-4">
         {orders.map((order) => (
           <div key={order.id} className="rounded-xl border bg-zinc-900 p-4">
-            {/* হেডার */}
+            {/* Header */}
             <div className="flex flex-wrap items-start justify-between gap-2 border-b pb-3">
               <div>
                 <p className="font-semibold">
@@ -93,7 +93,7 @@ export default function AdminOrdersList({
               </span>
             </div>
 
-            {/* আইটেম */}
+            {/* Items */}
             <ul className="mt-3 space-y-1 text-sm">
               {order.items.map((item) => (
                 <li key={item.id} className="flex justify-between gap-2">
@@ -107,13 +107,13 @@ export default function AdminOrdersList({
             </ul>
 
             <div className="mt-3 flex justify-between border-t pt-3 font-bold">
-              <span>মোট</span>
+              <span>Total</span>
               <span className="text-orange-400">{formatTaka(order.total)}</span>
             </div>
 
-            {/* স্ট্যাটাস বদলানোর বাটনগুলো */}
+            {/* Status buttons */}
             <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
-              <span className="text-zinc-400">স্ট্যাটাস:</span>
+              <span className="text-zinc-400">Status:</span>
               {STATUS_FLOW.map((status) => (
                 <button
                   key={status}

@@ -1,13 +1,13 @@
 "use client";
 
-// টেবিল বুকিং ফর্ম: তারিখ, সময়, জনসংখ্যা নিয়ে /api/bookings-এ পাঠায়।
-// সফল হলে পেজ রিফ্রেশ করি যাতে নিচের "আমার বুকিং" তালিকায় নতুনটা দেখায়।
+// Table booking form: sends date, time and number of guests to /api/bookings.
+// On success, refreshes the page so the new booking shows in the "My Bookings" list.
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toDateInputValue } from "@/lib/utils";
 
-// সময় বেছে নেওয়ার অপশনগুলো (দুপুর ১২টা থেকে রাত ১০টা)
+// Time options (noon to 10 PM)
 const TIME_SLOTS = [
   "12:00",
   "13:00",
@@ -46,12 +46,12 @@ export default function BookingForm({ minDate }: { minDate: string }) {
     setLoading(false);
 
     if (!res.ok) {
-      setError(data.error || "বুকিং দিতে সমস্যা হয়েছে");
+      setError(data.error || "Something went wrong while booking");
       return;
     }
 
-    setSuccess("✅ আপনার বুকিং অনুরোধ পাঠানো হয়েছে! অ্যাডমিন কনফার্ম করলে স্ট্যাটাস বদলে যাবে।");
-    router.refresh(); // "আমার বুকিং" তালিকা আপডেট করি
+    setSuccess("✅ Your booking request was sent! The status will change once an admin confirms it.");
+    router.refresh(); // update the "My Bookings" list
   }
 
   return (
@@ -59,7 +59,7 @@ export default function BookingForm({ minDate }: { minDate: string }) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div>
           <label htmlFor="date" className="block text-sm font-medium">
-            তারিখ
+            Date
           </label>
           <input
             id="date"
@@ -74,7 +74,7 @@ export default function BookingForm({ minDate }: { minDate: string }) {
 
         <div>
           <label htmlFor="time" className="block text-sm font-medium">
-            সময়
+            Time
           </label>
           <select
             id="time"
@@ -93,7 +93,7 @@ export default function BookingForm({ minDate }: { minDate: string }) {
 
         <div>
           <label htmlFor="guests" className="block text-sm font-medium">
-            কতজন আসবেন
+            Number of guests
           </label>
           <input
             id="guests"
@@ -116,7 +116,7 @@ export default function BookingForm({ minDate }: { minDate: string }) {
         disabled={loading}
         className="rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-500 disabled:opacity-50"
       >
-        {loading ? "পাঠানো হচ্ছে..." : "টেবিল বুক করুন"}
+        {loading ? "Sending..." : "Book table"}
       </button>
     </form>
   );

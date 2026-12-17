@@ -1,8 +1,8 @@
-// অর্ডার API:
-// POST /api/orders → নতুন অর্ডার (লগইন করা যেকোনো ইউজার)
-// GET  /api/orders → customer: নিজের অর্ডার; admin: সব অর্ডার
+// Orders API:
+// POST /api/orders → place a new order (any logged-in user)
+// GET  /api/orders → customer: own orders; admin: all orders
 //
-// নিরাপত্তা: মোট দাম কখনো ব্রাউজার থেকে নিই না — ডাটাবেসের দাম দিয়ে সার্ভারে হিসাব করি।
+// Security: the total is never taken from the browser — the server calculates it from DB prices.
 
 import { prisma } from "@/lib/prisma";
 import { getApiUser } from "@/lib/auth-helpers";
@@ -12,7 +12,7 @@ import { createOrderSchema } from "@/lib/validations";
 export async function POST(request: Request) {
   const user = await getApiUser();
   if (!user) {
-    return errorResponse("অর্ডার দিতে আগে লগইন করুন", 401);
+    return errorResponse("Please log in before placing an order", 401);
   }
 
   const body = await readJson(request);
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
     return errorResponse(zodErrorMessage(parsed.error), 400);
   }
 
-  // একই খাবার যদি কার্টে দুইবার থাকে, সংখ্যাগুলো যোগ করি
+  // If the same item appears twice in the cart, add the quantities together
   const quantityById = new Map<string, number>();
   for (const item of parsed.data.items) {
     quantityById.set(
@@ -35,19 +35,19 @@ export async function POST(request: Request) {
     where: { id: { in: ids } },
   });
 
-  // সব খাবার ডাটাবেসে আছে ও available কি না যাচাই
+  // Make sure every item exists in the DB and is available
   const menuById = new Map(menuItems.map((m) => [m.id, m]));
   for (const id of ids) {
     const menuItem = menuById.get(id);
     if (!menuItem || !menuItem.available) {
       return errorResponse(
-        "কার্টের কোনো খাবার এখন আর পাওয়া যাচ্ছে না। পেজ রিফ্রেশ করে আবার চেষ্টা করুন।",
+        "One of the items in your cart is no longer available. Refresh the page and try again.",
         400
       );
     }
   }
 
-  // দাম ডাটাবেস থেকে হিসাব করি (ব্রাউজারের দামে ভরসা করি না)
+  // Calculate prices from the database (never trust browser prices)
   let total = 0;
   const orderItemsData = ids.map((id) => {
     const menuItem = menuById.get(id)!;
@@ -57,11 +57,11 @@ export async function POST(request: Request) {
     return {
       menuItemId: id,
       quantity,
-      price: unitPrice, // অর্ডারের সময়ের দাম সংরক্ষণ করি
+      price: unitPrice, // save the price at the time of ordering
     };
   });
 
-  // অর্ডার ও তার আইটেমগুলো একসাথে (transaction) সেভ করি
+  // Save the order and its items together (a transaction)
   const order = await prisma.order.create({
     data: {
       userId: user.id,
@@ -79,13 +79,13 @@ export async function POST(request: Request) {
 export async function GET() {
   const user = await getApiUser();
   if (!user) {
-    return errorResponse("অর্ডার দেখতে আগে লগইন করুন", 401);
+    return errorResponse("Please log in to view orders", 401);
   }
 
   const isAdmin = user.role === "ADMIN";
 
   const orders = await prisma.order.findMany({
-    // অ্যাডমিন সব অর্ডার দেখবে, customer শুধু নিজের
+    // Admins see all orders; customers only their own
     where: isAdmin ? {} : { userId: user.id },
     include: {
       user: { select: { name: true, email: true } },

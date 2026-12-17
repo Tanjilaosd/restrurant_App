@@ -1,4 +1,4 @@
-// অ্যাডমিন: সব অর্ডার দেখার ও স্ট্যাটাস বদলানোর পেজ।
+// Admin: page to view all orders and change their statuses.
 
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth-helpers";
@@ -19,7 +19,7 @@ export default async function AdminOrdersPage() {
     orderBy: { createdAt: "desc" },
   });
 
-  // Decimal → number করে ক্লায়েন্টে পাঠাই
+  // Convert Decimal to number before sending to the client
   const orders: AdminOrder[] = rawOrders.map((o) => ({
     id: o.id,
     status: o.status,
@@ -37,9 +37,9 @@ export default async function AdminOrdersPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">অর্ডার ম্যানেজমেন্ট</h1>
+      <h1 className="text-2xl font-bold">Order Management</h1>
       <p className="mt-1 text-sm text-zinc-400">
-        অর্ডারের স্ট্যাটাস বদলে কাস্টমারকে জানান।
+        Change an order&apos;s status to keep the customer updated.
       </p>
 
       <div className="mt-6">

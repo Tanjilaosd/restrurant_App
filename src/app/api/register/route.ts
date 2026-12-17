@@ -1,6 +1,6 @@
-// রেজিস্ট্রেশন API: নতুন customer তৈরি করে।
+// Registration API: creates a new customer.
 // POST /api/register  { name, email, password }
-// সবসময় role = CUSTOMER — কেউ নিজেকে অ্যাডমিন বানাতে পারবে না।
+// Role is always CUSTOMER — nobody can make themselves an admin.
 
 import bcrypt from "bcryptjs";
 import { z } from "zod";
@@ -8,9 +8,9 @@ import { prisma } from "@/lib/prisma";
 import { ok, errorResponse, zodErrorMessage, readJson } from "@/lib/api-helpers";
 
 const registerSchema = z.object({
-  name: z.string().trim().min(2, "নাম কমপক্ষে ২ অক্ষরের হতে হবে"),
-  email: z.string().trim().toLowerCase().email("সঠিক ইমেইল লিখুন"),
-  password: z.string().min(6, "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে"),
+  name: z.string().trim().min(2, "Name must be at least 2 characters"),
+  email: z.string().trim().toLowerCase().email("Please enter a valid email"),
+  password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
 export async function POST(request: Request) {
@@ -23,13 +23,13 @@ export async function POST(request: Request) {
 
   const { name, email, password } = parsed.data;
 
-  // ইমেইল আগে থেকে থাকলে নতুন অ্যাকাউন্ট বানাব না
+  // Don't create a new account if the email already exists
   const existing = await prisma.user.findUnique({ where: { email } });
   if (existing) {
-    return errorResponse("এই ইমেইল দিয়ে আগেই অ্যাকাউন্ট আছে", 409);
+    return errorResponse("An account with this email already exists", 409);
   }
 
-  // পাসওয়ার্ড কখনো প্লেইন টেক্সটে সেভ নয় — bcrypt দিয়ে hash করি
+  // Never store plain-text passwords — hash them with bcrypt
   const hashedPassword = await bcrypt.hash(password, 10);
 
   const user = await prisma.user.create({
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
       name,
       email,
       password: hashedPassword,
-      role: "CUSTOMER", // সবসময় সাধারণ কাস্টমার
+      role: "CUSTOMER", // always a regular customer
     },
     select: { id: true, name: true, email: true },
   });

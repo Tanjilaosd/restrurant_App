@@ -1,7 +1,7 @@
 "use client";
 
-// কার্ট পেজ: কার্টে থাকা খাবার, পিস কমানো/বাড়ানো, মোট দাম আর "অর্ডার নিশ্চিত করুন" বাটন।
-// অর্ডার করতে লগইন লাগবে — না থাকলে লগইন পেজে পাঠিয়ে দেয়।
+// Cart page: items in the cart, change quantity, total price and a "Confirm order" button.
+// Ordering requires login — if not logged in, sends the user to the login page.
 
 import { useState } from "react";
 import Link from "next/link";
@@ -33,7 +33,7 @@ export default function CartPage() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        // শুধু খাবারের আইডি ও পিস পাঠাই — দাম সার্ভার নিজে হিসাব করবে
+        // Send only item ids and quantities — the server calculates prices itself
         items: items.map((i) => ({ menuItemId: i.id, quantity: i.quantity })),
       }),
     });
@@ -41,20 +41,20 @@ export default function CartPage() {
     setPlacing(false);
 
     if (!res.ok) {
-      setError(data.error || "অর্ডার দিতে সমস্যা হয়েছে");
+      setError(data.error || "Something went wrong while placing the order");
       return;
     }
 
-    // অর্ডার সফল → কার্ট খালি করে "আমার অর্ডার" পেজে যাই
+    // Order placed → clear the cart and go to "My Orders"
     clearCart();
     router.push("/orders?placed=1");
   }
 
-  // localStorage পড়া শেষ না হওয়া পর্যন্ত অপেক্ষা করি (নইলে এক ঝলক "কার্ট খালি" দেখায়)
+  // Wait until localStorage has been read (otherwise "cart is empty" flashes)
   if (!loaded) {
     return (
       <main className="mx-auto max-w-3xl px-4 py-10 text-center text-zinc-400">
-        কার্ট লোড হচ্ছে...
+        Loading cart...
       </main>
     );
   }
@@ -63,15 +63,15 @@ export default function CartPage() {
     return (
       <main className="mx-auto max-w-3xl px-4 py-14 text-center">
         <p className="text-5xl">🛒</p>
-        <h1 className="mt-4 text-2xl font-bold">আপনার কার্ট খালি</h1>
+        <h1 className="mt-4 text-2xl font-bold">Your cart is empty</h1>
         <p className="mt-2 text-zinc-400">
-          মেনু থেকে পছন্দের খাবার কার্টে যোগ করুন।
+          Add your favourite dishes from the menu.
         </p>
         <Link
           href="/"
           className="mt-6 inline-block rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-500"
         >
-          মেনু দেখুন
+          Browse menu
         </Link>
       </main>
     );
@@ -79,7 +79,7 @@ export default function CartPage() {
 
   return (
     <main className="mx-auto w-full max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-bold">আপনার কার্ট</h1>
+      <h1 className="text-2xl font-bold">Your Cart</h1>
 
       <div className="mt-5 space-y-3">
         {items.map((item) => (
@@ -87,7 +87,7 @@ export default function CartPage() {
             key={item.id}
             className="flex items-center gap-3 rounded-xl border bg-zinc-900 p-3"
           >
-            {/* ছবি */}
+            {/* Image */}
             <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-orange-950">
               {item.imageUrl ? (
                 <Image
@@ -105,7 +105,7 @@ export default function CartPage() {
               )}
             </div>
 
-            {/* নাম ও দাম */}
+            {/* Name and price */}
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold">{item.name}</p>
               <p className="text-sm text-zinc-400">
@@ -116,11 +116,11 @@ export default function CartPage() {
               </p>
             </div>
 
-            {/* পিস কমানো/বাড়ানো */}
+            {/* Decrease / increase quantity */}
             <div className="flex items-center gap-1">
               <button
                 onClick={() => setQuantity(item.id, item.quantity - 1)}
-                aria-label="কমান"
+                aria-label="Decrease"
                 className="h-8 w-8 rounded-lg border text-lg leading-none hover:bg-zinc-800"
               >
                 −
@@ -128,7 +128,7 @@ export default function CartPage() {
               <span className="w-8 text-center font-medium">{item.quantity}</span>
               <button
                 onClick={() => setQuantity(item.id, item.quantity + 1)}
-                aria-label="বাড়ান"
+                aria-label="Increase"
                 className="h-8 w-8 rounded-lg border text-lg leading-none hover:bg-zinc-800"
               >
                 +
@@ -137,7 +137,7 @@ export default function CartPage() {
 
             <button
               onClick={() => removeItem(item.id)}
-              aria-label="বাদ দিন"
+              aria-label="Remove"
               className="ml-1 rounded-lg px-2 py-1 text-sm text-red-400 hover:bg-red-950/50"
             >
               ✕
@@ -146,10 +146,10 @@ export default function CartPage() {
         ))}
       </div>
 
-      {/* মোট ও অর্ডার বাটন */}
+      {/* Total and order button */}
       <div className="mt-6 rounded-xl border bg-zinc-900 p-4">
         <div className="flex items-center justify-between text-lg font-bold">
-          <span>মোট</span>
+          <span>Total</span>
           <span className="text-orange-400">{formatTaka(totalPrice)}</span>
         </div>
 
@@ -157,7 +157,7 @@ export default function CartPage() {
 
         {status === "unauthenticated" && (
           <p className="mt-3 text-sm text-zinc-400">
-            অর্ডার করতে আগে লগইন করতে হবে।
+            You need to log in before placing an order.
           </p>
         )}
 
@@ -167,17 +167,17 @@ export default function CartPage() {
           className="mt-4 w-full rounded-lg bg-orange-600 px-4 py-2.5 font-medium text-white hover:bg-orange-500 disabled:opacity-50"
         >
           {placing
-            ? "অর্ডার হচ্ছে..."
+            ? "Placing order..."
             : status === "unauthenticated"
-              ? "লগইন করে অর্ডার করুন"
-              : "অর্ডার নিশ্চিত করুন"}
+              ? "Log in to place order"
+              : "Confirm order"}
         </button>
 
         <Link
           href="/"
           className="mt-3 block text-center text-sm text-orange-400 hover:underline"
         >
-          ← আরও খাবার যোগ করুন
+          ← Add more items
         </Link>
       </div>
     </main>

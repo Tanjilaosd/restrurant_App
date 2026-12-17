@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b; /* গাঢ় (zinc-950) */
-  --foreground: #f4f4f5; /* হালকা লেখা, গাঢ় পটভূমিতে স্পষ্ট দেখায় */
+  --background: #09090b; /* deep dark (zinc-950) */
+  --foreground: #f4f4f5; /* light text so it reads clearly on dark */
 }
 
 @theme inline {
@@ -18,7 +18,7 @@ body {
   font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
 }
 
-/* ইনপুট বক্সগুলোও গাঢ় থিমের: গাঢ় পটভূমি, হালকা লেখা */
+/* Inputs follow the dark theme too: dark background, light text */
 input,
 select,
 textarea {
@@ -31,7 +31,7 @@ textarea::placeholder {
   color: #a1a1aa; /* zinc-400 */
 }
 
-/* তারিখ/সময় বাছাইয়ের আইকন গাঢ় পটভূমিতেও যেন দেখা যায় */
+/* Keep the date picker icon visible on a dark background */
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(1);
   opacity: 0.7;

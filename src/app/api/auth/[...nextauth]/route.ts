@@ -1,6 +1,6 @@
-// Auth.js-এর সব লগইন/লগআউট রিকোয়েস্ট এই route-এ আসে।
-// (যেমন: /api/auth/session, /api/auth/csrf, /api/auth/signin)
-// আসল লজিক src/lib/auth.ts-এ; এখানে শুধু বাইরে দেখিয়ে দিচ্ছি।
+// All Auth.js login/logout requests come to this route.
+// (e.g. /api/auth/session, /api/auth/csrf, /api/auth/signin)
+// The real logic is in src/lib/auth.ts; this file just exposes it.
 
 import { handlers } from "@/lib/auth";
 

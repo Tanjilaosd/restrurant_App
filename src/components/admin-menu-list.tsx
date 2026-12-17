@@ -1,5 +1,5 @@
-// অ্যাডমিন মেনু লিস্ট (ক্লায়েন্ট কম্পোনেন্ট)।
-// প্রতিটা খাবারের পাশে: এডিট লিংক, "লুকান/দেখান" বাটন আর ডিলিট বাটন।
+// Admin menu list (client component).
+// Each item has: Edit link, "Hide/Show" button and Delete button.
 
 "use client";
 
@@ -29,7 +29,7 @@ export default function AdminMenuList({
   const [busyId, setBusyId] = useState<string | null>(null);
   const [error, setError] = useState("");
 
-  // available সত্য/মিথ্যা উল্টে দিই
+  // Flip available true/false
   async function toggleAvailable(item: AdminMenuItem) {
     setError("");
     setBusyId(item.id);
@@ -42,14 +42,14 @@ export default function AdminMenuList({
     setBusyId(null);
 
     if (!res.ok) {
-      setError(data.error || "পরিবর্তন করা যায়নি");
+      setError(data.error || "Could not update");
       return;
     }
     router.refresh();
   }
 
   async function deleteItem(item: AdminMenuItem) {
-    if (!confirm(`"${item.name}" সত্যিই ডিলিট করতে চান?`)) return;
+    if (!confirm(`Delete "${item.name}"?`)) return;
 
     setError("");
     setBusyId(item.id);
@@ -58,7 +58,7 @@ export default function AdminMenuList({
     setBusyId(null);
 
     if (!res.ok) {
-      setError(data.error || "ডিলিট করা যায়নি");
+      setError(data.error || "Could not delete");
       return;
     }
     router.refresh();
@@ -74,7 +74,7 @@ export default function AdminMenuList({
 
       {items.length === 0 ? (
         <p className="rounded-xl border bg-zinc-900 p-6 text-sm text-zinc-400">
-          এখনো কোনো খাবার নেই। উপরের &quot;নতুন খাবার&quot; বাটনে চাপ দিয়ে যোগ করুন।
+          No menu items yet. Use the &quot;New item&quot; button above to add one.
         </p>
       ) : (
         <div className="space-y-2">
@@ -83,7 +83,7 @@ export default function AdminMenuList({
               key={item.id}
               className="flex flex-wrap items-center gap-3 rounded-xl border bg-zinc-900 p-3"
             >
-              {/* ছবি */}
+              {/* Image */}
               <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-orange-950">
                 {item.imageUrl ? (
                   <Image
@@ -101,13 +101,13 @@ export default function AdminMenuList({
                 )}
               </div>
 
-              {/* নাম, ক্যাটাগরি, দাম */}
+              {/* Name, category, price */}
               <div className="min-w-0 flex-1">
                 <p className="font-semibold">
                   {item.name}{" "}
                   {!item.available && (
                     <span className="ml-1 rounded-full bg-zinc-800 px-2 py-0.5 text-xs font-medium text-zinc-300">
-                      লুকানো
+                      Hidden
                     </span>
                   )}
                 </p>
@@ -116,27 +116,27 @@ export default function AdminMenuList({
                 </p>
               </div>
 
-              {/* বাটনগুলো */}
+              {/* Buttons */}
               <div className="flex flex-wrap items-center gap-2 text-sm">
                 <Link
                   href={`/admin/menu/${item.id}/edit`}
                   className="rounded-lg border px-3 py-1.5 hover:bg-zinc-800"
                 >
-                  এডিট
+                  Edit
                 </Link>
                 <button
                   onClick={() => toggleAvailable(item)}
                   disabled={busyId === item.id}
                   className="rounded-lg border px-3 py-1.5 hover:bg-zinc-800 disabled:opacity-50"
                 >
-                  {item.available ? "লুকান" : "দেখান"}
+                  {item.available ? "Hide" : "Show"}
                 </button>
                 <button
                   onClick={() => deleteItem(item)}
                   disabled={busyId === item.id}
                   className="rounded-lg px-3 py-1.5 text-red-400 hover:bg-red-950/50 disabled:opacity-50"
                 >
-                  ডিলিট
+                  Delete
                 </button>
               </div>
             </div>

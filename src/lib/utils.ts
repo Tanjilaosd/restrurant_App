@@ -1,26 +1,26 @@
-// ছোট ছোট সহায়ক ফাংশন — পুরো অ্যাপে বারবার দরকার হয়।
+// Small helper functions used across the app.
 
-// টাকা বাংলা ফরম্যাটে দেখানোর ফাংশন: 250 -> "৳250.00"
-// নোট: Prisma থেকে Decimal আসে, সেটাকে Number করে নিই।
+// Format money: 250 -> "৳250.00"
+// Note: Prisma returns Decimal, so we convert it to Number first.
 export function formatTaka(amount: number | string) {
   return `৳${Number(amount).toFixed(2)}`;
 }
 
-// তারিখ বাংলায় দেখানোর ফাংশন (শুধু তারিখ, সময় ছাড়া): 2026-12-25 -> "২৫ ডিসেম্বর, ২০২৬"
+// Format a date in English (date only): 2026-12-25 -> "December 25, 2026"
 export function formatDate(date: Date | string) {
   const d = new Date(date);
-  return d.toLocaleDateString("bn-BD", {
+  return d.toLocaleDateString("en-US", {
     day: "numeric",
     month: "long",
     year: "numeric",
-    timeZone: "UTC", // ডাটাবেসে Date শুধু তারিখ হিসেবে থাকে, তাই UTC-তে দেখাই
+    timeZone: "UTC", // the DB stores date only, so display it in UTC
   });
 }
 
-// তারিখ-সময় বাংলায় দেখানোর ফাংশন: "২৫ ডিসেম্বর, ২০২৬, ৭:৩০ অপরাহ্ন"
+// Format date + time in English: "December 25, 2026, 7:30 PM"
 export function formatDateTime(date: Date | string) {
   const d = new Date(date);
-  return d.toLocaleString("bn-BD", {
+  return d.toLocaleString("en-US", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -29,11 +29,11 @@ export function formatDateTime(date: Date | string) {
   });
 }
 
-// অর্ডার স্ট্যাটাসের বাংলা নাম ও রঙের ক্লাস
+// Order status labels and badge colors
 export const ORDER_STATUS_LABELS: Record<string, string> = {
-  PENDING: "অপেক্ষমাণ",
-  PREPARING: "তৈরি হচ্ছে",
-  DELIVERED: "ডেলিভারি হয়েছে",
+  PENDING: "Pending",
+  PREPARING: "Preparing",
+  DELIVERED: "Delivered",
 };
 
 export const ORDER_STATUS_STYLES: Record<string, string> = {
@@ -42,11 +42,11 @@ export const ORDER_STATUS_STYLES: Record<string, string> = {
   DELIVERED: "bg-green-900/60 text-green-300",
 };
 
-// বুকিং স্ট্যাটাসের বাংলা নাম ও রঙের ক্লাস
+// Booking status labels and badge colors
 export const BOOKING_STATUS_LABELS: Record<string, string> = {
-  PENDING: "অপেক্ষমাণ",
-  CONFIRMED: "নিশ্চিত",
-  CANCELLED: "বাতিল",
+  PENDING: "Pending",
+  CONFIRMED: "Confirmed",
+  CANCELLED: "Cancelled",
 };
 
 export const BOOKING_STATUS_STYLES: Record<string, string> = {
@@ -55,7 +55,7 @@ export const BOOKING_STATUS_STYLES: Record<string, string> = {
   CANCELLED: "bg-red-900/60 text-red-300",
 };
 
-// "YYYY-MM-DD" ফরম্যাটের তারিখ (date ইনপুটের জন্য)
+// Date string in "YYYY-MM-DD" format (for date inputs)
 export function toDateInputValue(date: Date | string) {
   return new Date(date).toISOString().slice(0, 10);
 }

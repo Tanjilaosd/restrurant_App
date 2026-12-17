@@ -1,6 +1,6 @@
-// Auth.js (NextAuth v5) কনফিগারেশন।
-// এখানে ঠিক করা হয়: কে লগইন করতে পারবে (Credentials provider), লগইন সফল হলে
-// সেশনে কী তথ্য থাকবে (id, role), আর সেশন কোথায় রাখা হবে (JWT)।
+// Auth.js (NextAuth v5) configuration.
+// Decides who can log in (Credentials provider), what the session holds
+// (id, role), and where the session is stored (JWT).
 
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
@@ -8,17 +8,17 @@ import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 
-// লগইন ফর্মের ইনপুট যাচাই করার নিয়ম
+// Validation rules for the login form
 const loginSchema = z.object({
   email: z.string().email(),
   password: z.string().min(6),
 });
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  // পেজে বসানো লগইন সেশন JWT (cookie)-তে রাখা হবে, তাই ডাটাবেস adapter লাগছে না
+  // The login session is stored in a JWT cookie, so no database adapter is needed
   session: { strategy: "jwt" },
 
-  // Auth.js-এর নিজের বানানো লগইন পেজের বদলে আমাদের নিজের /login পেজে পাঠাবে
+  // Use our own /login page instead of Auth.js's built-in one
   pages: { signIn: "/login" },
 
   providers: [
@@ -29,8 +29,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         password: { label: "Password", type: "password" },
       },
 
-      // authorize ফাংশনটি লগইন বাটনে চাপলে চলে।
-      // ঠিক থাকলে user object রিটার্ন করে, নইলে null (তখন লগইন ব্যর্থ)।
+      // authorize() runs when the login button is pressed.
+      // Returns a user object on success, null on failure.
       async authorize(credentials) {
         const parsed = loginSchema.safeParse(credentials);
         if (!parsed.success) return null;
@@ -56,7 +56,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   ],
 
   callbacks: {
-    // ১) authorize থেকে পাওয়া user-কে JWT টোকেনে বসাই (role সহ)
+    // 1) Put the user (including role) from authorize() into the JWT token
     jwt({ token, user }) {
       if (user) {
         token.id = user.id;
@@ -65,7 +65,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return token;
     },
 
-    // ২) JWT থেকে তথ্য বের করে পেজ/API-তে session object বানাই
+    // 2) Build the session object for pages/API from the JWT
     session({ session, token }) {
       if (session.user) {
         session.user.id = token.id as string;

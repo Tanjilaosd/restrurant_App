@@ -1,6 +1,6 @@
-// Prisma Client একবারই তৈরি করা হয়, তারপর পুরো অ্যাপে সেটাই বারবার ব্যবহার হয়।
-// Next.js-এর dev mode-এ ফাইল বদলালে কোড বারবার রিলোড হয়; তাই globalThis-এ
-// ক্লায়েন্টটা রাখি যাতে বারবার নতুন কানেকশন না খোলে।
+// The Prisma Client is created once and reused across the whole app.
+// In Next.js dev mode files reload often, so we store the client on globalThis
+// to avoid opening a new database connection every time.
 
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "@/generated/prisma/client";

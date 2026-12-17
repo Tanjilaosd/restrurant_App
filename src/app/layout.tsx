@@ -1,6 +1,6 @@
-// সব পেজের সবচেয়ে বাইরের লেআউট।
-// এখানে Auth.js-এর SessionProvider আর CartProvider বসানো আছে,
-// যাতে সব পেজে লগইন অবস্থা ও কার্ট পাওয়া যায়। নেভবার আলাদা layout-এ থাকে।
+// The outermost layout for every page.
+// Auth.js's SessionProvider and CartProvider are mounted here so every page
+// can access the login state and the cart. The navbar lives in a separate layout.
 
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
-      lang="bn"
+      lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">

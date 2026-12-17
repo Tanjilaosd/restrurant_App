@@ -1,6 +1,6 @@
-// বুকিং API:
-// POST /api/bookings → নতুন টেবিল বুকিং (লগইন করা যেকোনো ইউজার)
-// GET  /api/bookings → customer: নিজের বুকিং; admin: সব বুকিং
+// Bookings API:
+// POST /api/bookings → new table booking (any logged-in user)
+// GET  /api/bookings → customer: own bookings; admin: all bookings
 
 import { prisma } from "@/lib/prisma";
 import { getApiUser } from "@/lib/auth-helpers";
@@ -10,7 +10,7 @@ import { createBookingSchema } from "@/lib/validations";
 export async function POST(request: Request) {
   const user = await getApiUser();
   if (!user) {
-    return errorResponse("বুকিং করতে আগে লগইন করুন", 401);
+    return errorResponse("Please log in before booking a table", 401);
   }
 
   const body = await readJson(request);
@@ -21,16 +21,16 @@ export async function POST(request: Request) {
 
   const { date, time, guests } = parsed.data;
 
-  // আজকের তারিখের আগের তারিখে বুকিং নেব না
+  // Don't accept bookings for dates in the past
   const today = new Date().toISOString().slice(0, 10); // "YYYY-MM-DD"
   if (date < today) {
-    return errorResponse("আগের তারিখে বুকিং দেওয়া যাবে না", 400);
+    return errorResponse("You cannot book a date in the past", 400);
   }
 
   const booking = await prisma.booking.create({
     data: {
       userId: user.id,
-      date: new Date(`${date}T00:00:00.000Z`), // শুধু তারিখ রাখি
+      date: new Date(`${date}T00:00:00.000Z`), // store the date only
       time,
       guests,
     },
@@ -42,13 +42,13 @@ export async function POST(request: Request) {
 export async function GET() {
   const user = await getApiUser();
   if (!user) {
-    return errorResponse("বুকিং দেখতে আগে লগইন করুন", 401);
+    return errorResponse("Please log in to view bookings", 401);
   }
 
   const isAdmin = user.role === "ADMIN";
 
   const bookings = await prisma.booking.findMany({
-    // অ্যাডমিন সব বুকিং দেখবে, customer শুধু নিজের
+    // Admins see all bookings; customers only their own
     where: isAdmin ? {} : { userId: user.id },
     include: { user: { select: { name: true, email: true } } },
     orderBy: [{ date: "desc" }, { createdAt: "desc" }],

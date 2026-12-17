@@ -1,7 +1,7 @@
 "use client";
 
-// এক ক্লিকে লগআউট করার ছোট বাটন।
-// signOut() Auth.js-এর সেশন মুছে দেয়, তারপর হোম পেজে ফিরিয়ে দেয়।
+// Small one-click logout button.
+// signOut() clears the Auth.js session and returns to the home page.
 
 import { signOut } from "next-auth/react";
 
@@ -11,7 +11,7 @@ export default function LogoutButton() {
       onClick={() => signOut({ callbackUrl: "/" })}
       className="rounded-lg border px-5 py-2 font-medium hover:bg-zinc-800"
     >
-      লগআউট
+      Logout
     </button>
   );
 }

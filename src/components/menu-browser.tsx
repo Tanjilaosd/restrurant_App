@@ -1,5 +1,5 @@
-// মেনু ব্রাউজার (ক্লায়েন্ট কম্পোনেন্ট)।
-// উপরে ক্যাটাগরির ট্যাব, নিচে খাবারের কার্ড। "কার্টে যোগ" চাপলে কার্টে যায়।
+// Menu browser (client component).
+// Category tabs on top, food cards below. "Add to cart" puts the item in the cart.
 
 "use client";
 
@@ -8,7 +8,7 @@ import Image from "next/image";
 import { useCart } from "@/components/cart-context";
 import { formatTaka } from "@/lib/utils";
 
-// সার্ভার থেকে পাঠানো খাবারের ডেটা (শুধু দরকারি ফিল্ড, দাম number হিসেবে)
+// Item data sent from the server (only needed fields, price as number)
 export type MenuItemView = {
   id: string;
   name: string;
@@ -30,7 +30,7 @@ export default function MenuBrowser({
   const { addItem } = useCart();
   const [addedId, setAddedId] = useState<string | null>(null);
 
-  // নির্বাচিত ক্যাটাগরি অনুযায়ী খাবার ছেঁকে নিই
+  // Filter items by the selected category
   const visibleItems = useMemo(
     () =>
       activeCategory === "all"
@@ -46,7 +46,7 @@ export default function MenuBrowser({
       price: item.price,
       imageUrl: item.imageUrl,
     });
-    // ১.৫ সেকেন্ডের জন্য "যোগ হয়েছে ✓" দেখাই
+    // Show "Added ✓" for 1.5 seconds
     setAddedId(item.id);
     setTimeout(() => {
       setAddedId((current) => (current === item.id ? null : current));
@@ -55,7 +55,7 @@ export default function MenuBrowser({
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-6">
-      {/* ক্যাটাগরির ট্যাব */}
+      {/* Category tabs */}
       <div className="mb-6 flex flex-wrap gap-2">
         <button
           onClick={() => setActiveCategory("all")}
@@ -65,7 +65,7 @@ export default function MenuBrowser({
               : "bg-zinc-900 text-zinc-200 ring-1 ring-zinc-700 hover:bg-zinc-800"
           }`}
         >
-          সব
+          All
         </button>
         {categories.map((cat) => (
           <button
@@ -84,7 +84,7 @@ export default function MenuBrowser({
 
       {visibleItems.length === 0 ? (
         <p className="rounded-xl border bg-zinc-900 p-8 text-center text-zinc-400">
-          এই ক্যাটাগরিতে এখন কোনো খাবার নেই।
+          No items in this category yet.
         </p>
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -93,7 +93,7 @@ export default function MenuBrowser({
               key={item.id}
               className="flex flex-col overflow-hidden rounded-2xl border bg-zinc-900 shadow-sm transition hover:shadow-md"
             >
-              {/* ছবি — না থাকলে রঙিন প্লেসহোল্ডার */}
+              {/* Image — or a colored placeholder if there is none */}
               <div className="relative h-40 w-full bg-orange-950">
                 {item.imageUrl ? (
                   <Image
@@ -136,7 +136,7 @@ export default function MenuBrowser({
                         : "bg-orange-600 hover:bg-orange-500"
                     }`}
                   >
-                    {addedId === item.id ? "যোগ হয়েছে ✓" : "কার্টে যোগ"}
+                    {addedId === item.id ? "Added ✓" : "Add to cart"}
                   </button>
                 </div>
               </div>

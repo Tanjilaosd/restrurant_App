@@ -1,5 +1,5 @@
-// অ্যাডমিন বুকিং ম্যানেজমেন্ট (ক্লায়েন্ট কম্পোনেন্ট)।
-// প্রতিটা বুকিংয়ের পাশে "নিশ্চিত করুন" / "বাতিল করুন" বাটন।
+// Admin booking management (client component).
+// Each booking has "Confirm" / "Cancel" buttons.
 
 "use client";
 
@@ -42,7 +42,7 @@ export default function AdminBookingsList({
     setBusyId(null);
 
     if (!res.ok) {
-      setError(data.error || "স্ট্যাটাস বদলানো যায়নি");
+      setError(data.error || "Could not change status");
       return;
     }
     router.refresh();
@@ -51,7 +51,7 @@ export default function AdminBookingsList({
   if (bookings.length === 0) {
     return (
       <p className="rounded-xl border bg-zinc-900 p-6 text-sm text-zinc-400">
-        এখনো কোনো বুকিং আসেনি।
+        No bookings yet.
       </p>
     );
   }
@@ -72,7 +72,7 @@ export default function AdminBookingsList({
           >
             <div>
               <p className="font-semibold">
-                {formatDate(b.date)} — {b.time} · {b.guests} জন
+                {formatDate(b.date)} — {b.time} · {b.guests} {b.guests === 1 ? "guest" : "guests"}
               </p>
               <p className="text-sm text-zinc-400">
                 {b.customerName} ({b.customerEmail})
@@ -94,7 +94,7 @@ export default function AdminBookingsList({
                   disabled={busyId === b.id}
                   className="rounded-lg bg-green-700 px-3 py-1.5 font-medium text-white hover:bg-green-700 disabled:opacity-50"
                 >
-                  নিশ্চিত করুন
+                  Confirm
                 </button>
               )}
               {b.status !== "CANCELLED" && (
@@ -103,7 +103,7 @@ export default function AdminBookingsList({
                   disabled={busyId === b.id}
                   className="rounded-lg px-3 py-1.5 text-red-400 hover:bg-red-950/50 disabled:opacity-50"
                 >
-                  বাতিল করুন
+                  Cancel
                 </button>
               )}
             </div>

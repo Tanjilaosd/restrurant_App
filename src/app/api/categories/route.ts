@@ -1,4 +1,4 @@
-// ক্যাটাগরি API: সব ক্যাটাগরি (নাম অনুযায়ী সাজানো) রিটার্ন করে।
+// Categories API: returns all categories sorted by name.
 // GET /api/categories
 
 import { prisma } from "@/lib/prisma";

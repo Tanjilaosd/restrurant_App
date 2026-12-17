@@ -1,5 +1,5 @@
-// অ্যাডমিন ড্যাশবোর্ড: কত খাবার, কত অর্ডার (কতটা অপেক্ষমাণ), কত বুকিং (কতটা অপেক্ষমাণ) —
-// এক নজরে দেখা যায়। নিচে সর্বশেষ কয়েকটা অর্ডারও দেখানো হয়।
+// Admin dashboard: how many menu items, orders (and how many pending) and bookings
+// (and how many pending) at a glance. Also shows the latest few orders.
 
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
@@ -16,7 +16,7 @@ export const instant = false;
 export default async function AdminHomePage() {
   const admin = await requireAdmin();
 
-  // একসাথে সব হিসাব নিয়ে আসি (parallel)
+  // Fetch all counts together (in parallel)
   const [
     menuCount,
     orderCount,
@@ -39,22 +39,22 @@ export default async function AdminHomePage() {
 
   const stats = [
     {
-      label: "মোট খাবার",
+      label: "Total items",
       value: menuCount,
       href: "/admin/menu",
       color: "text-orange-400",
     },
     {
-      label: "মোট অর্ডার",
+      label: "Total orders",
       value: orderCount,
-      sub: `${pendingOrders}টি অপেক্ষমাণ`,
+      sub: `${pendingOrders} pending`,
       href: "/admin/orders",
       color: "text-blue-400",
     },
     {
-      label: "মোট বুকিং",
+      label: "Total bookings",
       value: bookingCount,
-      sub: `${pendingBookings}টি অপেক্ষমাণ`,
+      sub: `${pendingBookings} pending`,
       href: "/admin/bookings",
       color: "text-green-400",
     },
@@ -62,10 +62,10 @@ export default async function AdminHomePage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-bold">স্বাগতম, {admin.name} 👋</h1>
+      <h1 className="text-2xl font-bold">Welcome, {admin.name} 👋</h1>
       <p className="mt-1 text-sm text-zinc-400">{admin.email}</p>
 
-      {/* পরিসংখ্যানের কার্ড */}
+      {/* Stat cards */}
       <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
         {stats.map((s) => (
           <Link
@@ -80,33 +80,33 @@ export default async function AdminHomePage() {
         ))}
       </div>
 
-      {/* দ্রুত কাজের লিংক */}
+      {/* Quick action links */}
       <div className="mt-6 flex flex-wrap gap-3">
         <Link
           href="/admin/menu/new"
           className="rounded-lg bg-orange-600 px-4 py-2 text-sm font-medium text-white hover:bg-orange-500"
         >
-          + নতুন খাবার
+          + New item
         </Link>
         <Link
           href="/admin/orders"
           className="rounded-lg border bg-zinc-900 px-4 py-2 text-sm font-medium hover:bg-zinc-800"
         >
-          অর্ডার দেখুন
+          View orders
         </Link>
         <Link
           href="/admin/bookings"
           className="rounded-lg border bg-zinc-900 px-4 py-2 text-sm font-medium hover:bg-zinc-800"
         >
-          বুকিং দেখুন
+          View bookings
         </Link>
       </div>
 
-      {/* সর্বশেষ অর্ডার */}
-      <h2 className="mt-8 text-lg font-bold">সর্বশেষ অর্ডার</h2>
+      {/* Latest orders */}
+      <h2 className="mt-8 text-lg font-bold">Latest orders</h2>
       {recentOrders.length === 0 ? (
         <p className="mt-3 rounded-xl border bg-zinc-900 p-6 text-sm text-zinc-400">
-          এখনো কোনো অর্ডার আসেনি।
+          No orders yet.
         </p>
       ) : (
         <div className="mt-3 space-y-2">

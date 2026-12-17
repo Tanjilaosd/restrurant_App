@@ -1,6 +1,6 @@
-// মেনু API:
-// GET  /api/menu?category=Rice → সব available খাবার (চাইলে ক্যাটাগরি অনুযায়ী ফিল্টার)
-// POST /api/menu               → নতুন খাবার যোগ (শুধু অ্যাডমিন)
+// Menu API:
+// GET  /api/menu?category=Rice → all available items (optionally filtered by category)
+// POST /api/menu               → add a new item (admin only)
 
 import { prisma } from "@/lib/prisma";
 import { getApiAdmin } from "@/lib/auth-helpers";
@@ -24,10 +24,10 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  // শুধু অ্যাডমিন নতুন খাবার যোগ করতে পারবে
+  // Only admins can add menu items
   const admin = await getApiAdmin();
   if (!admin) {
-    return errorResponse("শুধু অ্যাডমিন খাবার যোগ করতে পারবেন", 403);
+    return errorResponse("Only admins can add menu items", 403);
   }
 
   const body = await readJson(request);
@@ -38,12 +38,12 @@ export async function POST(request: Request) {
 
   const data = parsed.data;
 
-  // ক্যাটাগরিটা সত্যিই আছে কি না দেখি
+  // Make sure the category really exists
   const category = await prisma.category.findUnique({
     where: { id: data.categoryId },
   });
   if (!category) {
-    return errorResponse("এই ক্যাটাগরি পাওয়া যায়নি", 400);
+    return errorResponse("Category not found", 400);
   }
 
   const item = await prisma.menuItem.create({

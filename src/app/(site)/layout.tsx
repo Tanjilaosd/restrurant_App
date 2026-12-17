@@ -1,5 +1,5 @@
-// কাস্টমারদের সব পেজের কমন লেআউট (route group "(site)" — URL-এ "(site)" দেখায় না)।
-// এখানে শুধু সাধারণ নেভবার থাকে। অ্যাডমিন পেজগুলোর নিজের আলাদা layout আছে।
+// Shared layout for all customer pages (route group "(site)" — "(site)" doesn't appear in the URL).
+// It holds only the regular navbar. Admin pages have their own separate layout.
 
 import Navbar from "@/components/navbar";
 

@@ -1,14 +1,14 @@
-// একক খাবার API:
-// GET    /api/menu/[id] → একটা খাবারের তথ্য
-// PATCH  /api/menu/[id] → খাবার এডিট / available টগল (শুধু অ্যাডমিন)
-// DELETE /api/menu/[id] → খাবার ডিলিট (শুধু অ্যাডমিন)
+// Single menu item API:
+// GET    /api/menu/[id] → one item
+// PATCH  /api/menu/[id] → edit item / toggle available (admin only)
+// DELETE /api/menu/[id] → delete item (admin only)
 
 import { prisma } from "@/lib/prisma";
 import { getApiAdmin } from "@/lib/auth-helpers";
 import { ok, errorResponse, zodErrorMessage, readJson } from "@/lib/api-helpers";
 import { menuItemSchema } from "@/lib/validations";
 
-// এডিটের সময় সব ফিল্ড না-ও পাঠানো যায়, তাই partial()
+// On edit, not every field has to be sent, so partial() makes them optional
 const updateSchema = menuItemSchema.partial();
 
 export async function GET(
@@ -22,7 +22,7 @@ export async function GET(
     include: { category: true },
   });
   if (!item) {
-    return errorResponse("খাবারটি পাওয়া যায়নি", 404);
+    return errorResponse("Item not found", 404);
   }
 
   return ok({ item });
@@ -34,14 +34,14 @@ export async function PATCH(
 ) {
   const admin = await getApiAdmin();
   if (!admin) {
-    return errorResponse("শুধু অ্যাডমিন খাবার এডিট করতে পারবেন", 403);
+    return errorResponse("Only admins can edit menu items", 403);
   }
 
   const { id } = await ctx.params;
 
   const existing = await prisma.menuItem.findUnique({ where: { id } });
   if (!existing) {
-    return errorResponse("খাবারটি পাওয়া যায়নি", 404);
+    return errorResponse("Item not found", 404);
   }
 
   const body = await readJson(request);
@@ -52,13 +52,13 @@ export async function PATCH(
 
   const data = parsed.data;
 
-  // categoryId বদলাতে চাইলে নতুন ক্যাটাগরিটা আছে কি না দেখি
+  // If the category is being changed, make sure the new one exists
   if (data.categoryId) {
     const category = await prisma.category.findUnique({
       where: { id: data.categoryId },
     });
     if (!category) {
-      return errorResponse("এই ক্যাটাগরি পাওয়া যায়নি", 400);
+      return errorResponse("Category not found", 400);
     }
   }
 
@@ -88,24 +88,24 @@ export async function DELETE(
 ) {
   const admin = await getApiAdmin();
   if (!admin) {
-    return errorResponse("শুধু অ্যাডমিন খাবার ডিলিট করতে পারবেন", 403);
+    return errorResponse("Only admins can delete menu items", 403);
   }
 
   const { id } = await ctx.params;
 
   const existing = await prisma.menuItem.findUnique({ where: { id } });
   if (!existing) {
-    return errorResponse("খাবারটি পাওয়া যায়নি", 404);
+    return errorResponse("Item not found", 404);
   }
 
-  // কোনো অর্ডারে এই খাবার আগে থেকে থাকলে সেটা ডিলিট করা যাবে না
-  // (পুরনো অর্ডারের হিসাব নষ্ট হবে)। তখন "available = false" করে লুকিয়ে ফেলতে বলি।
+  // If this item has already been ordered, it cannot be deleted
+  // (that would break old orders). Tell the admin to hide it instead.
   const usedInOrders = await prisma.orderItem.count({
     where: { menuItemId: id },
   });
   if (usedInOrders > 0) {
     return errorResponse(
-      "এই খাবার আগে অর্ডার হয়েছে, তাই ডিলিট করা যাবে না। বদলে 'লুকিয়ে ফেলুন' করুন।",
+      "This item has already been ordered, so it can't be deleted. Hide it instead.",
       409
     );
   }

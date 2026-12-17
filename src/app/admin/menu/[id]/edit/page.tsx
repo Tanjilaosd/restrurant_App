@@ -1,5 +1,5 @@
-// অ্যাডমিন: একটা খাবার এডিট করার পেজ।
-// URL-এর [id] দিয়ে খাবার খুঁজে ফর্মে আগের মানগুলো বসিয়ে দিই।
+// Admin: page to edit a menu item.
+// Finds the item by the [id] in the URL and pre-fills the form with its values.
 
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -27,7 +27,7 @@ export default async function EditMenuItemPage({
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="text-2xl font-bold">খাবার এডিট</h1>
+      <h1 className="text-2xl font-bold">Edit Item</h1>
       <div className="mt-6 rounded-xl border bg-zinc-900 p-5">
         <MenuForm
           categories={categories}

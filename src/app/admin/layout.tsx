@@ -1,13 +1,13 @@
-// অ্যাডমিন সেকশনের কমন লেআউট।
-// /admin দিয়ে শুরু হওয়া যেকোনো পেজে ঢোকার আগে এই লেআউট চলে —
-// তাই এখানে একবার চেক করলেই পুরো admin সেকশন সুরক্ষিত হয়।
-// proxy.ts আগেই চেক করে, তবু এখানেও আবার চেক করছি (দুই স্তরের নিরাপত্তা)।
+// Shared layout for the admin section.
+// This layout runs before any page under /admin —
+// so one check here protects the whole admin section.
+// proxy.ts checks too, but we check again here (two layers of protection).
 
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth-helpers";
 import LogoutButton from "@/components/logout-button";
 
-// এই লেআউট session (cookie) পড়ে, তাই instant validation থেকে বাদ দিলাম
+// This layout reads the session (cookie), so opt out of instant validation
 export const instant = false;
 
 export default async function AdminLayout({
@@ -26,19 +26,19 @@ export default async function AdminLayout({
               Admin Panel
             </Link>
             <Link href="/admin/menu" className="hover:text-orange-400">
-              মেনু
+              Menu
             </Link>
             <Link href="/admin/orders" className="hover:text-orange-400">
-              অর্ডার
+              Orders
             </Link>
             <Link href="/admin/bookings" className="hover:text-orange-400">
-              বুকিং
+              Bookings
             </Link>
           </nav>
           <div className="flex items-center gap-3 text-sm">
             <span className="text-zinc-400">{admin.name}</span>
             <Link href="/" className="text-orange-400 hover:underline">
-              সাইটে ফিরুন
+              Back to site
             </Link>
             <LogoutButton />
           </div>

@@ -1,6 +1,6 @@
 "use client";
 
-// লগইন ফর্ম। সফল হলে callbackUrl (না থাকলে "/")-এ পাঠিয়ে দেয়।
+// Login form. On success, sends the user to callbackUrl (or "/" if none).
 
 import { useState, Suspense } from "react";
 import Link from "next/link";
@@ -22,7 +22,7 @@ function LoginForm() {
     setError("");
     setLoading(true);
 
-    // signIn Auth.js-কে বলে: "credentials" পদ্ধতিতে এই ইমেইল/পাসওয়ার্ড দিয়ে লগইন করো
+    // signIn tells Auth.js: log in with "credentials" (this email + password)
     const result = await signIn("credentials", {
       email,
       password,
@@ -32,7 +32,7 @@ function LoginForm() {
     setLoading(false);
 
     if (result?.error) {
-      setError("ইমেইল বা পাসওয়ার্ড ভুল হয়েছে।");
+      setError("Invalid email or password.");
       return;
     }
 
@@ -43,15 +43,15 @@ function LoginForm() {
   return (
     <main className="flex flex-1 items-start justify-center px-4 py-10">
       <div className="w-full max-w-sm rounded-2xl border bg-zinc-900 p-6 shadow-sm">
-        <h1 className="text-2xl font-bold text-zinc-50">লগইন</h1>
+        <h1 className="text-2xl font-bold text-zinc-50">Login</h1>
         <p className="mt-1 text-sm text-zinc-400">
-          অর্ডার দিতে ও টেবিল বুক করতে লগইন করুন।
+          Log in to place orders and book a table.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
             <label htmlFor="email" className="block text-sm font-medium">
-              ইমেইল
+              Email
             </label>
             <input
               id="email"
@@ -67,14 +67,14 @@ function LoginForm() {
 
           <div>
             <label htmlFor="password" className="block text-sm font-medium">
-              পাসওয়ার্ড
+              Password
             </label>
             <input
               id="password"
               type="password"
               required
               autoComplete="current-password"
-              placeholder="আপনার পাসওয়ার্ড"
+              placeholder="Your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="mt-1 w-full rounded-lg border px-3 py-2 outline-none focus:border-orange-500"
@@ -88,19 +88,19 @@ function LoginForm() {
             disabled={loading}
             className="w-full rounded-lg bg-orange-600 px-4 py-2 font-medium text-white hover:bg-orange-500 disabled:opacity-50"
           >
-            {loading ? "লগইন হচ্ছে..." : "লগইন করুন"}
+            {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
         <p className="mt-4 text-sm text-zinc-400">
-          অ্যাকাউন্ট নেই?{" "}
+          Don&apos;t have an account?{" "}
           <Link href="/register" className="font-medium text-orange-400 hover:underline">
-            রেজিস্টার করুন
+            Register
           </Link>
         </p>
 
         <p className="mt-2 text-xs text-zinc-400">
-          টেস্ট অ্যাডমিন: admin@restaurant.com / admin123
+          Test admin: admin@restaurant.com / admin123
         </p>
       </div>
     </main>

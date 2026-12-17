@@ -1,4 +1,4 @@
-// অ্যাডমিন: নতুন খাবার যোগ করার পেজ।
+// Admin: page to add a new menu item.
 
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/auth-helpers";
@@ -17,14 +17,14 @@ export default async function NewMenuItemPage() {
   if (categories.length === 0) {
     return (
       <p className="rounded-xl border bg-zinc-900 p-6 text-sm text-zinc-400">
-        আগে অন্তত একটা ক্যাটাগরি থাকতে হবে (seed চালালে Rice, Burger, Drinks তৈরি হয়)।
+        At least one category is needed first (running the seed creates Rice, Burger and Drinks).
       </p>
     );
   }
 
   return (
     <div className="mx-auto max-w-xl">
-      <h1 className="text-2xl font-bold">নতুন খাবার</h1>
+      <h1 className="text-2xl font-bold">New Item</h1>
       <div className="mt-6 rounded-xl border bg-zinc-900 p-5">
         <MenuForm categories={categories} />
       </div>

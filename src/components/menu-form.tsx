@@ -1,7 +1,7 @@
 "use client";
 
-// অ্যাডমিন: খাবার যোগ ও এডিট করার ফর্ম (একই ফর্ম দুই কাজে)।
-// item না থাকলে "নতুন খাবার", item থাকলে "খাবার এডিট" মোড।
+// Admin: form for adding and editing a menu item (same form for both jobs).
+// Without itemId it's "New item" mode; with itemId it's "Edit item" mode.
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -22,7 +22,7 @@ export default function MenuForm({
 }: {
   categories: { id: string; name: string }[];
   initialValues?: MenuFormValues;
-  itemId?: string; // থাকলে = এডিট মোড
+  itemId?: string; // present means edit mode
 }) {
   const router = useRouter();
   const isEdit = Boolean(itemId);
@@ -66,11 +66,11 @@ export default function MenuForm({
     setLoading(false);
 
     if (!res.ok) {
-      setError(data.error || "সেভ করা যায়নি");
+      setError(data.error || "Could not save");
       return;
     }
 
-    // সফল → মেনু লিস্ট পেজে ফিরে যাই
+    // Success → go back to the menu list page
     router.push("/admin/menu");
     router.refresh();
   }
@@ -79,14 +79,14 @@ export default function MenuForm({
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
         <label htmlFor="name" className="block text-sm font-medium">
-          খাবারের নাম
+          Item name
         </label>
         <input
           id="name"
           type="text"
           required
           minLength={2}
-          placeholder="যেমন: Chicken Biryani"
+          placeholder="e.g. Chicken Biryani"
           value={name}
           onChange={(e) => setName(e.target.value)}
           className="mt-1 w-full rounded-lg border px-3 py-2 outline-none focus:border-orange-500"
@@ -95,12 +95,12 @@ export default function MenuForm({
 
       <div>
         <label htmlFor="description" className="block text-sm font-medium">
-          বর্ণনা (ঐচ্ছিক)
+          Description (optional)
         </label>
         <textarea
           id="description"
           rows={3}
-          placeholder="খাবারের সংক্ষিপ্ত বর্ণনা"
+          placeholder="Short description of the dish"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           className="mt-1 w-full rounded-lg border px-3 py-2 outline-none focus:border-orange-500"
@@ -110,7 +110,7 @@ export default function MenuForm({
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="price" className="block text-sm font-medium">
-            দাম (টাকা)
+            Price (Taka)
           </label>
           <input
             id="price"
@@ -127,7 +127,7 @@ export default function MenuForm({
 
         <div>
           <label htmlFor="categoryId" className="block text-sm font-medium">
-            ক্যাটাগরি
+            Category
           </label>
           <select
             id="categoryId"
@@ -147,7 +147,7 @@ export default function MenuForm({
 
       <div>
         <label htmlFor="imageUrl" className="block text-sm font-medium">
-          ছবির লিংক (ঐচ্ছিক)
+          Image link (optional)
         </label>
         <input
           id="imageUrl"
@@ -166,7 +166,7 @@ export default function MenuForm({
           onChange={(e) => setAvailable(e.target.checked)}
           className="h-4 w-4"
         />
-        মেনুতে দেখানো যাবে (available)
+        Show on menu (available)
       </label>
 
       {error && <p className="text-sm text-red-400">{error}</p>}
@@ -177,14 +177,14 @@ export default function MenuForm({
           disabled={loading}
           className="rounded-lg bg-orange-600 px-5 py-2 font-medium text-white hover:bg-orange-500 disabled:opacity-50"
         >
-          {loading ? "সেভ হচ্ছে..." : isEdit ? "পরিবর্তন সেভ করুন" : "খাবার যোগ করুন"}
+          {loading ? "Saving..." : isEdit ? "Save changes" : "Add item"}
         </button>
         <button
           type="button"
           onClick={() => router.push("/admin/menu")}
           className="rounded-lg border px-5 py-2 font-medium hover:bg-zinc-800"
         >
-          বাতিল
+          Cancel
         </button>
       </div>
     </form>

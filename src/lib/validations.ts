@@ -1,25 +1,25 @@
-// সব API-র ইনপুট যাচাইয়ের নিয়ম (Zod schema) এক জায়গায় রাখা হলো।
-// route.ts ফাইলে HTTP method ছাড়া অন্য কিছু export করলে Next.js বিল্ডে আপত্তি করে,
-// তাই schema-গুলো এই আলাদা ফাইলে।
+// Validation rules (Zod schemas) for all API inputs, kept in one place.
+// Next.js build complains if a route.ts exports anything besides HTTP methods,
+// so the schemas live in this separate file.
 
 import { z } from "zod";
 
-// নতুন খাবার / খাবার এডিট
+// New menu item / edit menu item
 export const menuItemSchema = z.object({
-  name: z.string().trim().min(2, "খাবারের নাম কমপক্ষে ২ অক্ষরের হতে হবে"),
+  name: z.string().trim().min(2, "Item name must be at least 2 characters"),
   description: z.string().trim().optional(),
-  price: z.coerce.number().positive("দাম শূন্যের বেশি হতে হবে"),
+  price: z.coerce.number().positive("Price must be greater than 0"),
   imageUrl: z
     .string()
     .trim()
-    .url("ছবির ঠিকানা সঠিক URL হতে হবে")
+    .url("Image link must be a valid URL")
     .optional()
     .or(z.literal("")),
-  categoryId: z.string().min(1, "ক্যাটাগরি বেছে নিন"),
+  categoryId: z.string().min(1, "Please choose a category"),
   available: z.boolean().optional(),
 });
 
-// অর্ডার দেওয়া: শুধু কোন খাবার কত পিস — দাম সার্ভারে ডাটাবেস থেকে হিসাব হবে
+// Placing an order: only item ids and quantities — the server calculates prices from the DB
 export const createOrderSchema = z.object({
   items: z
     .array(
@@ -27,35 +27,35 @@ export const createOrderSchema = z.object({
         menuItemId: z.string().min(1),
         quantity: z.coerce
           .number()
-          .int("পিস পূর্ণ সংখ্যা হতে হবে")
-          .min(1, "কমপক্ষে ১ পিস")
-          .max(50, "একবারে ৫০ পিসের বেশি নয়"),
+          .int("Quantity must be a whole number")
+          .min(1, "At least 1 item")
+          .max(50, "Maximum 50 pieces per item"),
       })
     )
-    .min(1, "কার্ট খালি — আগে খাবার যোগ করুন"),
+    .min(1, "Your cart is empty — add some food first"),
 });
 
-// অর্ডারের স্ট্যাটাস বদলানো
+// Change an order's status
 export const updateOrderStatusSchema = z.object({
   status: z.enum(["PENDING", "PREPARING", "DELIVERED"], {
-    message: "স্ট্যাটাস সঠিক নয়",
+    message: "Invalid status",
   }),
 });
 
-// টেবিল বুকিং: আজ বা ভবিষ্যতের তারিখ, সময় "HH:MM", জনসংখ্যা ১–২০
+// Table booking: today or a future date, time "HH:MM", 1–20 guests
 export const createBookingSchema = z.object({
-  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "সঠিক তারিখ বেছে নিন"),
-  time: z.string().regex(/^\d{2}:\d{2}$/, "সঠিক সময় বেছে নিন"),
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Please pick a valid date"),
+  time: z.string().regex(/^\d{2}:\d{2}$/, "Please pick a valid time"),
   guests: z.coerce
     .number()
-    .int("জনসংখ্যা পূর্ণ সংখ্যা হতে হবে")
-    .min(1, "কমপক্ষে ১ জন")
-    .max(20, "একবারে সর্বোচ্চ ২০ জন"),
+    .int("Number of guests must be a whole number")
+    .min(1, "At least 1 guest")
+    .max(20, "Maximum 20 guests per booking"),
 });
 
-// বুকিংয়ের স্ট্যাটাস বদলানো
+// Change a booking's status
 export const updateBookingStatusSchema = z.object({
   status: z.enum(["PENDING", "CONFIRMED", "CANCELLED"], {
-    message: "স্ট্যাটাস সঠিক নয়",
+    message: "Invalid status",
   }),
 });

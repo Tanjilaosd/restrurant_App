@@ -1,4 +1,4 @@
-// একক অর্ডারের স্ট্যাটাস বদলানো API (শুধু অ্যাডমিন):
+// Change an order's status (admin only):
 // PATCH /api/orders/[id]  { status: "PENDING" | "PREPARING" | "DELIVERED" }
 
 import { prisma } from "@/lib/prisma";
@@ -12,14 +12,14 @@ export async function PATCH(
 ) {
   const admin = await getApiAdmin();
   if (!admin) {
-    return errorResponse("শুধু অ্যাডমিন অর্ডারের স্ট্যাটাস বদলাতে পারবেন", 403);
+    return errorResponse("Only admins can change an order's status", 403);
   }
 
   const { id } = await ctx.params;
 
   const existing = await prisma.order.findUnique({ where: { id } });
   if (!existing) {
-    return errorResponse("অর্ডারটি পাওয়া যায়নি", 404);
+    return errorResponse("Order not found", 404);
   }
 
   const body = await readJson(request);

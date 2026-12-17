@@ -1,25 +1,25 @@
-// API route-গুলোতে বারবার দরকারি ছোট helper ফাংশন।
+// Small helper functions used by API routes.
 
 import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 
-// সফল response: { ...data } সহ JSON
+// Success response: JSON with { ...data }
 export function ok(data: unknown, status = 200) {
   return NextResponse.json(data, { status });
 }
 
-// ভুলের response: { error: "বাংলা মেসেজ" } সহ JSON
+// Error response: JSON with { error: "message" }
 export function errorResponse(message: string, status = 400) {
   return NextResponse.json({ error: message }, { status });
 }
 
-// Zod validation error হলে প্রথম ভুলের সহজ বাংলা মেসেজ বের করি
+// Pull the first error message out of a Zod validation error
 export function zodErrorMessage(error: ZodError) {
   const first = error.issues[0];
-  return first?.message || "ইনপুট সঠিক নয়";
+  return first?.message || "Invalid input";
 }
 
-// body পড়া ও JSON ভুল হলে null রিটার্ন করা
+// Read the request body; return null if the JSON is malformed
 export async function readJson(request: Request): Promise<unknown | null> {
   try {
     return await request.json();
